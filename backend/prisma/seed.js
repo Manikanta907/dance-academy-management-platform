@@ -37,7 +37,7 @@ async function main() {
   // Admin User
   const adminUser = await prisma.user.create({
     data: {
-      email: 'admin@danceacademy.com',
+      email: 'danceacademy.admin@gmail.com',
       passwordHash: commonPasswordHash,
       role: 'ADMIN',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
@@ -47,7 +47,7 @@ async function main() {
   // Instructors
   const instructor1User = await prisma.user.create({
     data: {
-      email: 'elena.rodriguez@danceacademy.com',
+      email: 'elena.rodriguez.dance@gmail.com',
       passwordHash: commonPasswordHash,
       role: 'INSTRUCTOR',
       avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
@@ -69,7 +69,7 @@ async function main() {
 
   const instructor2User = await prisma.user.create({
     data: {
-      email: 'marcus.vance@danceacademy.com',
+      email: 'marcus.vance.dance@gmail.com',
       passwordHash: commonPasswordHash,
       role: 'INSTRUCTOR',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
@@ -91,7 +91,7 @@ async function main() {
 
   const instructor3User = await prisma.user.create({
     data: {
-      email: 'priya.sharma@danceacademy.com',
+      email: 'priya.sharma.dance@gmail.com',
       passwordHash: commonPasswordHash,
       role: 'INSTRUCTOR',
       avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
@@ -114,7 +114,7 @@ async function main() {
   // Students
   const student1User = await prisma.user.create({
     data: {
-      email: 'student@danceacademy.com',
+      email: 'student.aria@gmail.com',
       passwordHash: commonPasswordHash,
       role: 'STUDENT',
       avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80',
@@ -137,7 +137,7 @@ async function main() {
 
   const student2User = await prisma.user.create({
     data: {
-      email: 'liam.chen@danceacademy.com',
+      email: 'liam.chen.dance@gmail.com',
       passwordHash: commonPasswordHash,
       role: 'STUDENT',
       avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
@@ -160,7 +160,7 @@ async function main() {
 
   const student3User = await prisma.user.create({
     data: {
-      email: 'sophia.taylor@danceacademy.com',
+      email: 'sophia.taylor.dance@gmail.com',
       passwordHash: commonPasswordHash,
       role: 'STUDENT',
       avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',

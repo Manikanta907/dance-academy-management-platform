@@ -56,21 +56,21 @@ export function LoginPage() {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              onClick={() => handleDemoFill('admin@danceacademy.com')}
+              onClick={() => handleDemoFill('danceacademy.admin@gmail.com')}
               className="py-1.5 px-2 rounded-xl bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition"
             >
               Admin
             </button>
             <button
               type="button"
-              onClick={() => handleDemoFill('elena.rodriguez@danceacademy.com')}
+              onClick={() => handleDemoFill('elena.rodriguez.dance@gmail.com')}
               className="py-1.5 px-2 rounded-xl bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition"
             >
               Instructor
             </button>
             <button
               type="button"
-              onClick={() => handleDemoFill('student@danceacademy.com')}
+              onClick={() => handleDemoFill('student.aria@gmail.com')}
               className="py-1.5 px-2 rounded-xl bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition"
             >
               Student

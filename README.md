@@ -74,11 +74,11 @@ npm run dev
 
 | Role | Email | Password | Portal Features |
 | :--- | :--- | :--- | :--- |
-| **ADMIN** | `admin@danceacademy.com` | `Password@123` | Full academy oversight, Recharts analytics, user management, reports |
-| **INSTRUCTOR** | `elena.rodriguez@danceacademy.com` | `Password@123` | Studio schedules, batch rosters, QR display, student scorecards |
-| **INSTRUCTOR** | `marcus.vance@danceacademy.com` | `Password@123` | Hip-Hop & Urban choreography, attendance marking, resources |
-| **STUDENT** | `student@danceacademy.com` | `Password@123` | Active enrollments, QR check-in, certificates, billing receipts |
-| **STUDENT** | `liam.chen@danceacademy.com` | `Password@123` | Contemporary dance track, timetable, progress evaluations |
+| **ADMIN** | `danceacademy.admin@gmail.com` | `Password@123` | Full academy oversight, Recharts analytics, user management, reports |
+| **INSTRUCTOR** | `elena.rodriguez.dance@gmail.com` | `Password@123` | Studio schedules, batch rosters, QR display, student scorecards |
+| **INSTRUCTOR** | `marcus.vance.dance@gmail.com` | `Password@123` | Hip-Hop & Urban choreography, attendance marking, resources |
+| **STUDENT** | `student.aria@gmail.com` | `Password@123` | Active enrollments, QR check-in, certificates, billing receipts |
+| **STUDENT** | `liam.chen.dance@gmail.com` | `Password@123` | Contemporary dance track, timetable, progress evaluations |
 
 ---
 
