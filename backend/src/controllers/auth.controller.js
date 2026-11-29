@@ -127,4 +127,15 @@ export class AuthController {
       next(error);
     }
   }
+
+  static async changePassword(req, res, next) {
+    try {
+      if (!req.user?.userId) return sendError(res, 'Unauthorized.', 401);
+      const { currentPassword, newPassword } = req.body;
+      const result = await AuthService.changePassword(req.user.userId, currentPassword, newPassword);
+      return sendSuccess(res, null, result.message);
+    } catch (error) {
+      return sendError(res, error.message || 'Failed to change password.', 400);
+    }
+  }
 }

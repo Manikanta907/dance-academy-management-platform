@@ -13,8 +13,10 @@ import {
   User,
   LogOut,
   ExternalLink,
+  KeyRound,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { ChangePasswordModal } from '../auth/ChangePasswordModal.jsx';
 
 export function Navbar({ setIsMobileOpen }) {
   const { user, logout, socket } = useAuth();
@@ -34,6 +36,7 @@ export function Navbar({ setIsMobileOpen }) {
 
   // User profile dropdown
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const profileRef = useRef(null);
 
   // Fetch notifications
@@ -327,6 +330,17 @@ export function Navbar({ setIsMobileOpen }) {
               <button
                 onClick={() => {
                   setShowProfileMenu(false);
+                  setIsPasswordModalOpen(true);
+                }}
+                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+              >
+                <KeyRound className="w-4 h-4 text-slate-400" />
+                <span>Change Password</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setShowProfileMenu(false);
                   navigate('/');
                 }}
                 className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
@@ -350,6 +364,11 @@ export function Navbar({ setIsMobileOpen }) {
           )}
         </div>
       </div>
+
+      <ChangePasswordModal
+        isOpen={isPasswordModalOpen}
+        onClose={() => setIsPasswordModalOpen(false)}
+      />
     </header>
   );
 }

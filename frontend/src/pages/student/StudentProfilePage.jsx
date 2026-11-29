@@ -18,8 +18,10 @@ import {
   Loader2,
   QrCode,
   Sparkles,
+  KeyRound,
 } from 'lucide-react';
 import { Badge } from '../../components/common/Badge.jsx';
+import { ChangePasswordModal } from '../../components/auth/ChangePasswordModal.jsx';
 
 export function StudentProfilePage() {
   const { user, studentId } = useAuth();
@@ -28,6 +30,7 @@ export function StudentProfilePage() {
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -396,6 +399,25 @@ export function StudentProfilePage() {
             )}
           </div>
 
+          {/* Security & Password Card */}
+          <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+              <KeyRound className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <span>Account Security</span>
+            </div>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Protect your student records and payment details. You can update your password anytime by providing your current password.
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsPasswordModalOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition shadow-sm"
+            >
+              <KeyRound className="w-3.5 h-3.5" />
+              <span>Change Password</span>
+            </button>
+          </div>
+
           {/* Academy Guarantee Card */}
           <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white space-y-2 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold text-blue-400">
@@ -408,6 +430,11 @@ export function StudentProfilePage() {
           </div>
         </div>
       </div>
+
+      <ChangePasswordModal
+        isOpen={isPasswordModalOpen}
+        onClose={() => setIsPasswordModalOpen(false)}
+      />
     </div>
   );
 }

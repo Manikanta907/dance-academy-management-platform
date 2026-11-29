@@ -17,6 +17,10 @@ export const authService = {
     const res = await api.put('/auth/profile', data);
     return res.data;
   },
+  changePassword: async (passwords) => {
+    const res = await api.post('/auth/change-password', passwords);
+    return res;
+  },
   logout: async () => {
     const res = await api.post('/auth/logout');
     return res.data;
