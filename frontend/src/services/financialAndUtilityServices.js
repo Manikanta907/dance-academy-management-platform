@@ -1,4 +1,4 @@
-import api from './api.js';
+import api, { SERVER_URL, API_URL } from './api.js';
 
 export const downloadBlobFile = (blobData, filename) => {
   const blob = new Blob([blobData], { type: 'application/pdf' });
@@ -41,7 +41,7 @@ export const paymentService = {
     const res = await api.get(`/payments/${id}/receipt`, { responseType: 'blob' });
     downloadBlobFile(res.data, `${receiptNumber}.pdf`);
   },
-  getReceiptUrl: (id) => `http://localhost:5000/api/payments/${id}/receipt`,
+  getReceiptUrl: (id) => `${API_URL}/payments/${id}/receipt`,
 };
 
 export const membershipService = {
@@ -178,7 +178,7 @@ export const reportService = {
   },
   getExportUrl: (type, params = {}) => {
     const query = new URLSearchParams(params).toString();
-    return `http://localhost:5000/api/reports/export/${type}?${query}`;
+    return `${API_URL}/reports/export/${type}?${query}`;
   },
 };
 

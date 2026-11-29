@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { authService } from '../services/authService.js';
 import { io } from 'socket.io-client';
+import { SERVER_URL } from '../services/api.js';
 
 const AuthContext = createContext(null);
 
@@ -16,7 +17,7 @@ export function AuthProvider({ children }) {
   // Initialize socket when user is logged in
   useEffect(() => {
     if (user && token) {
-      const newSocket = io('http://localhost:5000', {
+      const newSocket = io(SERVER_URL, {
         withCredentials: true,
       });
 
