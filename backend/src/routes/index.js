@@ -1,0 +1,44 @@
+import { Router } from 'express';
+import authRoutes from './auth.routes.js';
+import studentRoutes from './student.routes.js';
+import instructorRoutes from './instructor.routes.js';
+import courseRoutes from './course.routes.js';
+import categoryRoutes from './category.routes.js';
+import batchRoutes from './batch.routes.js';
+import enrollmentRoutes from './enrollment.routes.js';
+import scheduleRoutes from './schedule.routes.js';
+import attendanceRoutes from './attendance.routes.js';
+import paymentRoutes from './payment.routes.js';
+import membershipRoutes from './membership.routes.js';
+import notificationRoutes from './notification.routes.js';
+import resourceRoutes from './resource.routes.js';
+import achievementRoutes from './achievement.routes.js';
+import eventRoutes from './event.routes.js';
+import announcementRoutes from './announcement.routes.js';
+import dashboardRoutes from './dashboard.routes.js';
+import reportRoutes from './report.routes.js';
+import searchRoutes from './search.routes.js';
+
+const router = Router();
+
+router.use('/auth', authRoutes);
+router.use('/students', studentRoutes);
+router.use('/instructors', instructorRoutes);
+router.use('/courses', courseRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/batches', batchRoutes);
+router.use('/enrollments', enrollmentRoutes);
+router.use('/schedules', scheduleRoutes);
+router.use('/attendance', attendanceRoutes);
+router.use('/payments', paymentRoutes);
+router.use('/memberships', membershipRoutes);
+router.use('/notifications', notificationRoutes);
+router.use('/resources', resourceRoutes);
+router.use('/achievements', achievementRoutes);
+router.use('/events', eventRoutes);
+router.use('/announcements', announcementRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.use('/reports', reportRoutes);
+router.use('/search', searchRoutes);
+
+export default router;
