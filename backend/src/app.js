@@ -30,9 +30,18 @@ app.use('/uploads', express.static(path.resolve(env.UPLOAD_DIR)));
 // Swagger API Documentation
 setupSwagger(app);
 
-// API Health Check
+// API Health Check & Root
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+app.get('/', (req, res) => {
+  res.json({
+    status: 'online',
+    academy: 'Cadence Dance Academy API',
+    documentation: '/api-docs',
+    health: '/health'
+  });
 });
 
 // Main API Routes
