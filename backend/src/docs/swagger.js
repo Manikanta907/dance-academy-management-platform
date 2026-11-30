@@ -13,8 +13,16 @@ const swaggerDocument = {
   },
   servers: [
     {
+      url: '/api',
+      description: 'Current Active Server (Cloud / Local)',
+    },
+    {
+      url: 'https://dance-academy-management-platform-1.onrender.com/api',
+      description: 'Production Cloud Server (Render)',
+    },
+    {
       url: 'http://localhost:5000/api',
-      description: 'Development Server',
+      description: 'Local Development Server',
     },
   ],
   components: {

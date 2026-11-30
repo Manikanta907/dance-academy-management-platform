@@ -1,6 +1,23 @@
 import axios from 'axios';
 
-const rawHost = import.meta.env.VITE_SERVER_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const resolveHost = () => {
+  if (import.meta.env.VITE_SERVER_URL) return import.meta.env.VITE_SERVER_URL;
+  if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
+
+  // In production (e.g. Render), default to the deployed live cloud backend
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname &&
+    !window.location.hostname.includes('localhost') &&
+    !window.location.hostname.includes('127.0.0.1')
+  ) {
+    return 'https://dance-academy-management-platform-1.onrender.com';
+  }
+
+  return 'http://localhost:5000';
+};
+
+const rawHost = resolveHost();
 const formattedHost = rawHost.startsWith('http://') || rawHost.startsWith('https://') ? rawHost : `https://${rawHost}`;
 export const SERVER_URL = formattedHost.replace(/\/api\/?$/, '');
 export const API_URL = `${SERVER_URL}/api`;
