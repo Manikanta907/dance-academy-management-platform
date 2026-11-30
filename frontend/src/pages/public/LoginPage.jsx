@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { Activity, Mail, Lock, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Activity, Mail, Lock, ArrowRight, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 
 export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -27,9 +28,9 @@ export function LoginPage() {
     }
   };
 
-  const handleDemoFill = (demoEmail) => {
+  const handleDemoFill = (demoEmail, demoPassword) => {
     setEmail(demoEmail);
-    setPassword('Password@123');
+    setPassword(demoPassword);
   };
 
   return (
@@ -48,7 +49,7 @@ export function LoginPage() {
           </p>
         </div>
 
-        {/* Demo Fast Logins for College / Interview Demonstration */}
+        {/* Demo Fast Logins */}
         <div className="p-4 rounded-2xl bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200/60 dark:border-brand-800/40 space-y-2.5">
           <p className="text-[11px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300 flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-brand-500" /> Demo Quick Logins (Click to autofill)
@@ -56,21 +57,21 @@ export function LoginPage() {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              onClick={() => handleDemoFill('danceacademy.admin@gmail.com')}
+              onClick={() => handleDemoFill('neela@gmail.com', 'neelaadmin@1234')}
               className="py-1.5 px-2 rounded-xl bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition"
             >
               Admin
             </button>
             <button
               type="button"
-              onClick={() => handleDemoFill('elena.rodriguez.dance@gmail.com')}
+              onClick={() => handleDemoFill('babi@gmail.com', 'babi@1234')}
               className="py-1.5 px-2 rounded-xl bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition"
             >
               Instructor
             </button>
             <button
               type="button"
-              onClick={() => handleDemoFill('student.aria@gmail.com')}
+              onClick={() => handleDemoFill('student.aria@gmail.com', 'Password@123')}
               className="py-1.5 px-2 rounded-xl bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition"
             >
               Student
@@ -95,6 +96,8 @@ export function LoginPage() {
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="email"
+                  name="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -111,13 +114,22 @@ export function LoginPage() {
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
             </div>
 

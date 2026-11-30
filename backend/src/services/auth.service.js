@@ -9,7 +9,16 @@ export class AuthService {
       where: { email: data.email },
     });
     if (existing) {
-      throw new Error('An account with this email address already exists.');
+      throw new Error('An account with this email address already exists. Please sign in instead.');
+    }
+
+    if (!data.role || data.role === 'STUDENT') {
+      const existingStudent = await prisma.student.findUnique({
+        where: { email: data.email },
+      });
+      if (existingStudent) {
+        throw new Error('A student profile with this email address already exists. Please sign in instead.');
+      }
     }
 
     const salt = await bcrypt.genSalt(10);

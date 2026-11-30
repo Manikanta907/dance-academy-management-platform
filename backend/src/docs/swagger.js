@@ -8,7 +8,7 @@ const swaggerDocument = {
     description: 'Comprehensive RESTful API for Dance Academy Management, Analytics, Attendance, Timetable & Payments.',
     contact: {
       name: 'Dance Academy Engineering Team',
-      email: 'danceacademy.admin@gmail.com',
+      email: 'neela@gmail.com',
     },
   },
   servers: [
@@ -51,7 +51,7 @@ const swaggerDocument = {
               schema: {
                 type: 'object',
                 properties: {
-                  email: { type: 'string', example: 'danceacademy.admin@gmail.com' },
+                  email: { type: 'string', example: 'neela@gmail.com' },
                   password: { type: 'string', example: 'Password@123' },
                 },
               },

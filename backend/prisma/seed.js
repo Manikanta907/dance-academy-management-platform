@@ -32,13 +32,15 @@ async function main() {
 
   const salt = await bcrypt.genSalt(10);
   const commonPasswordHash = await bcrypt.hash('Password@123', salt);
+  const adminPasswordHash = await bcrypt.hash('neelaadmin@1234', salt);
+  const instructorPasswordHash = await bcrypt.hash('babi@1234', salt);
 
   // 1. Create Users & Profiles
   // Admin User
   const adminUser = await prisma.user.create({
     data: {
-      email: 'danceacademy.admin@gmail.com',
-      passwordHash: commonPasswordHash,
+      email: 'neela@gmail.com',
+      passwordHash: adminPasswordHash,
       role: 'ADMIN',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
     },
@@ -47,8 +49,8 @@ async function main() {
   // Instructors
   const instructor1User = await prisma.user.create({
     data: {
-      email: 'elena.rodriguez.dance@gmail.com',
-      passwordHash: commonPasswordHash,
+      email: 'babi@gmail.com',
+      passwordHash: instructorPasswordHash,
       role: 'INSTRUCTOR',
       avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
     },
@@ -57,12 +59,12 @@ async function main() {
     data: {
       instructorId: 'INS-2026-001',
       userId: instructor1User.id,
-      fullName: 'Elena Rodriguez',
+      fullName: 'Babi',
       email: instructor1User.email,
       phone: '+1 (555) 234-5678',
       specialization: 'Contemporary & Ballet',
       experienceYears: 9,
-      bio: 'Former soloist at the Metropolitan Dance Troupe with international accolades in contemporary lyrical and classical ballet.',
+      bio: 'Lead dance master and choreographer with international accolades in contemporary lyrical and classical ballet.',
       profileImage: instructor1User.avatar,
     },
   });
