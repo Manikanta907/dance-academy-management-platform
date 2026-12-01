@@ -35,6 +35,20 @@ export class AttendanceController {
     }
   }
 
+  static async startRollCall(req, res, next) {
+    try {
+      const { batchId, title } = req.body;
+      const result = await AttendanceService.startRollCall({
+        batchId,
+        title,
+        user: req.user,
+      });
+      return sendSuccess(res, result, result.message, result.resumed ? 200 : 201);
+    } catch (error) {
+      return sendError(res, error.message || 'Failed to start roll call session.', 400);
+    }
+  }
+
   static async getStudentAttendance(req, res, next) {
     try {
       const studentId = req.params.studentId || req.user?.studentId;

@@ -78,11 +78,11 @@ export function ChangePasswordModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div className="relative w-full max-w-md bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-3xl shadow-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 overflow-hidden">
         {/* Header */}
         <div className="px-6 py-5 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-[#6E1828]/40 border border-[#C84B5C]/40 flex items-center justify-center text-brand-300">
               <KeyRound className="w-5 h-5" />
             </div>
             <div>
@@ -205,7 +205,7 @@ export function ChangePasswordModal({ isOpen, onClose }) {
                 <button
                   type="submit"
                   disabled={submitting || !currentPassword || !newPassword || !confirmPassword}
-                  className="flex-2 w-full py-2.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-2 w-full py-2.5 px-5 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] active:bg-[#56121F] text-white font-bold text-xs shadow-md shadow-crimson transition flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {submitting ? (
                     <>

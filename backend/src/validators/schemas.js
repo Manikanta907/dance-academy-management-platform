@@ -121,6 +121,13 @@ export const qrAttendanceSchema = z.object({
   }),
 });
 
+export const startRollCallSchema = z.object({
+  body: z.object({
+    batchId: z.string().uuid('Batch ID is required'),
+    title: z.string().min(2).optional(),
+  }),
+});
+
 export const paymentSchema = z.object({
   body: z.object({
     studentId: z.string().uuid('Student ID is required'),

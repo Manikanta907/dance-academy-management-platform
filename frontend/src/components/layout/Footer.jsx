@@ -1,33 +1,27 @@
 import React from 'react';
-import { Activity, MapPin, Phone, Mail, Instagram, Youtube, Facebook } from 'lucide-react';
+import { MapPin, Phone, Mail, Instagram, Youtube, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { CadenceLogo } from '../common/CadenceLogo.jsx';
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B0F19] text-slate-400 border-t border-slate-800/80 pt-16 pb-12">
+    <footer className="bg-[#090506]/95 backdrop-blur-xl text-slate-400 border-t border-[#C84B5C]/20 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-violet-400 text-white shadow-sm">
-                <Activity className="w-5 h-5" />
-              </div>
-              <span className="font-extrabold text-lg tracking-wide text-white">
-                DANCE ACADEMY
-              </span>
-            </div>
+            <CadenceLogo lightText={true} />
             <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
-              Empowering artists of all levels through world-class dance training, authentic community, stage performance, and state-of-the-art academy management.
+              Learn • Practice • Perform • Grow. Empowering dancers of all skill levels through world-class pathway training, real-time studio attendance, and performance analytics.
             </p>
             <div className="flex items-center gap-3 pt-2">
-              <a href="#" className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-brand-500/50 transition">
+              <a href="#" className="p-2 rounded-full bg-[#180D11] border border-[#C84B5C]/20 text-slate-400 hover:text-white hover:border-[#C84B5C] transition">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-brand-500/50 transition">
+              <a href="#" className="p-2 rounded-full bg-[#180D11] border border-[#C84B5C]/20 text-slate-400 hover:text-white hover:border-[#C84B5C] transition">
                 <Youtube className="w-4 h-4" />
               </a>
-              <a href="#" className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-brand-500/50 transition">
+              <a href="#" className="p-2 rounded-full bg-[#180D11] border border-[#C84B5C]/20 text-slate-400 hover:text-white hover:border-[#C84B5C] transition">
                 <Facebook className="w-4 h-4" />
               </a>
             </div>
@@ -37,23 +31,23 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Academy</h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
-              <li><Link to="/about" className="hover:text-white transition">About Us</Link></li>
-              <li><Link to="/courses" className="hover:text-white transition">Dance Courses</Link></li>
-              <li><Link to="/instructors" className="hover:text-white transition">Master Faculty</Link></li>
-              <li><Link to="/schedule" className="hover:text-white transition">Class Timetable</Link></li>
-              <li><Link to="/events" className="hover:text-white transition">Competitions & Events</Link></li>
+              <li><Link to="/about" className="hover:text-[#E68A97] transition">About Us</Link></li>
+              <li><Link to="/courses" className="hover:text-[#E68A97] transition">Dance Classes</Link></li>
+              <li><Link to="/instructors" className="hover:text-[#E68A97] transition">Master Faculty</Link></li>
+              <li><Link to="/schedule" className="hover:text-[#E68A97] transition">Class Timetable</Link></li>
+              <li><Link to="/events" className="hover:text-[#E68A97] transition">Competitions & Events</Link></li>
             </ul>
           </div>
 
           {/* Dance Styles */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Categories</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Pathways</h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
-              <li><span className="hover:text-white cursor-pointer transition">Urban Hip-Hop</span></li>
-              <li><span className="hover:text-white cursor-pointer transition">Lyrical Contemporary</span></li>
-              <li><span className="hover:text-white cursor-pointer transition">Classical Ballet</span></li>
-              <li><span className="hover:text-white cursor-pointer transition">Salsa & Bachata</span></li>
-              <li><span className="hover:text-white cursor-pointer transition">Bollywood Cinematic</span></li>
+              <li><span className="hover:text-[#E68A97] cursor-pointer transition">Classical Ballet</span></li>
+              <li><span className="hover:text-[#E68A97] cursor-pointer transition">Lyrical Contemporary</span></li>
+              <li><span className="hover:text-[#E68A97] cursor-pointer transition">Urban Hip-Hop</span></li>
+              <li><span className="hover:text-[#E68A97] cursor-pointer transition">Salsa & Bachata</span></li>
+              <li><span className="hover:text-[#E68A97] cursor-pointer transition">Bollywood Cinematic</span></li>
             </ul>
           </div>
 
@@ -62,16 +56,16 @@ export function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Contact</h4>
             <ul className="space-y-3 text-xs sm:text-sm">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-brand-400 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#C84B5C] flex-shrink-0 mt-0.5" />
                 <span>450 Grand Avenue, Arts District, San Francisco, CA</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                <Phone className="w-4 h-4 text-[#C84B5C] flex-shrink-0" />
                 <span>+1 (555) 234-5678</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-brand-400 flex-shrink-0" />
-                <span>admissions@danceacademy.com</span>
+                <Mail className="w-4 h-4 text-[#C84B5C] flex-shrink-0" />
+                <span>neela@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -79,11 +73,11 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} Dance Academy Management Platform. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Cadence Dance Academy. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:underline">Privacy Policy</a>
-            <a href="#" className="hover:underline">Terms of Service</a>
-            <a href="#" className="hover:underline">Security</a>
+            <a href="#" className="hover:text-rose-300 transition">Privacy Policy</a>
+            <a href="#" className="hover:text-rose-300 transition">Terms of Service</a>
+            <a href="#" className="hover:text-rose-300 transition">Security</a>
           </div>
         </div>
       </div>

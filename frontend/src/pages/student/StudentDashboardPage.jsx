@@ -62,25 +62,29 @@ export function StudentDashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Welcome Header */}
-      <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-slate-800 p-8 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold uppercase tracking-wider">
+      {/* Welcome Header with Cadence Stage Backdrop */}
+      <div
+        className="relative overflow-hidden rounded-3xl bg-[#11080A] border border-[#C84B5C]/30 p-8 text-white shadow-float flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/cadence-hero-ballerina.jpg')" }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0607]/95 via-[#13080B]/85 to-[#13080B]/45 pointer-events-none" />
+        <div className="relative z-10 space-y-2 max-w-xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6E1828]/50 text-[#F1A6B3] border border-[#C84B5C]/35 text-xs font-semibold uppercase tracking-wider">
             <Activity className="w-3.5 h-3.5" />
-            Dancer Portal
+            Cadence Dancer Portal
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Welcome back, {displayName}!
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            Welcome back, <span className="text-[#E06D7E]">{displayName}!</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
-            Student ID: <span className="font-mono font-bold text-blue-400">{displayId}</span> • Training in {stats?.activeCoursesCount || 0} active masterclasses
+            Student ID: <span className="font-mono font-bold text-[#F1A6B3]">{displayId}</span> • Training in {stats?.activeCoursesCount || 0} active masterclasses
           </p>
         </div>
 
         {/* Big QR Check-In Button */}
         <button
           onClick={() => setIsQrScannerOpen(true)}
-          className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-sm flex items-center gap-2.5 transition active:scale-95 flex-shrink-0"
+          className="relative z-10 px-6 py-3.5 rounded-full bg-[#6E1828] hover:bg-[#8B1E32] border border-[#C84B5C]/45 text-white font-bold text-xs sm:text-sm shadow-crimson flex items-center gap-2.5 transition active:scale-95 flex-shrink-0"
         >
           <QrCode className="w-5 h-5" />
           <span>Scan Class QR Code</span>
@@ -123,25 +127,25 @@ export function StudentDashboardPage() {
       {/* Next Class Highlight & Quick Links */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Next Class Session Card */}
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div className="lg:col-span-7 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Clock className="w-4 h-4 text-blue-600" />
+              <Clock className="w-4 h-4 text-[#C84B5C]" />
               <span>Next Upcoming Rehearsal</span>
             </h3>
-            <span className="text-xs font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-brand-700 dark:text-brand-200 bg-brand-50 dark:bg-[#6E1828]/40 px-2.5 py-0.5 rounded-full">
               Scheduled
             </span>
           </div>
 
           {nextClass ? (
-            <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div className="p-5 rounded-xl bg-rose-50/50 dark:bg-[#221015]/80 border border-rose-200/50 dark:border-[#C84B5C]/20 space-y-4">
               <div className="flex items-start justify-between">
                 <div>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
                     {nextClass.batch?.name || nextClass.title || 'Studio Rehearsal'}
                   </h4>
-                  <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-0.5">
+                  <p className="text-xs text-brand-600 dark:text-brand-300 font-semibold mt-0.5">
                     {nextClass.batch?.course?.name || nextClass.batch?.course?.title || 'Dance Curriculum'}
                   </p>
                 </div>
@@ -177,20 +181,20 @@ export function StudentDashboardPage() {
 
               <button
                 onClick={() => setIsQrScannerOpen(true)}
-                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition"
+                className="w-full py-2.5 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition"
               >
                 <QrCode className="w-4 h-4" />
                 <span>Check-In via QR Code</span>
               </button>
             </div>
           ) : (
-            <div className="text-center py-10 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-500 text-xs space-y-2">
+            <div className="text-center py-10 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-rose-200/60 dark:border-[#C84B5C]/20 text-slate-500 text-xs space-y-2">
               <Calendar className="w-8 h-8 text-slate-400 mx-auto" />
               <p className="font-semibold text-slate-700 dark:text-slate-300">No rehearsals scheduled for today</p>
               <p className="text-slate-400">Review your timetable or browse available courses to enroll in a new batch.</p>
               <Link
                 to="/student/courses?tab=explore"
-                className="inline-block mt-2 px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-500"
+                className="inline-block mt-2 px-3.5 py-1.5 rounded-lg bg-[#6E1828] text-white text-xs font-semibold hover:bg-[#8B1E32]"
               >
                 Explore Dance Courses
               </Link>
@@ -199,7 +203,7 @@ export function StudentDashboardPage() {
         </div>
 
         {/* Quick Student Actions & Passes */}
-        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div className="lg:col-span-5 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 shadow-sm space-y-5">
           <h3 className="text-base font-bold text-slate-900 dark:text-white">Active Studio Membership</h3>
 
           {stats?.membership ? (
@@ -218,7 +222,7 @@ export function StudentDashboardPage() {
               </p>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 space-y-1">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-rose-200/60 dark:border-[#C84B5C]/20 text-xs text-slate-500 space-y-1">
               <p className="font-medium text-slate-700 dark:text-slate-300">Course-by-Course Enrollment</p>
               <p className="text-[11px] text-slate-400">You are currently enrolled on a standard per-course fee basis.</p>
             </div>

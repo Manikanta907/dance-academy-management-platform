@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { CadenceLogo } from '../common/CadenceLogo.jsx';
 import {
   LayoutDashboard,
   Users,
@@ -18,7 +19,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
-  Activity,
   User,
 } from 'lucide-react';
 
@@ -61,7 +61,7 @@ export function Sidebar({ isMobileOpen, setIsMobileOpen }) {
     { name: 'Dashboard', path: '/instructor/dashboard', icon: LayoutDashboard },
     { name: 'My Batches', path: '/instructor/batches', icon: Layers },
     { name: 'Class Schedule', path: '/instructor/schedule', icon: CalendarDays },
-    { name: 'Mark Attendance', path: '/instructor/attendance', icon: CheckCircle2 },
+    { name: 'Roll Call & Attendance', path: '/instructor/attendance', icon: CheckCircle2 },
     { name: 'Student Evaluations', path: '/instructor/evaluations', icon: Award },
     { name: 'Learning Resources', path: '/instructor/resources', icon: Video },
   ];
@@ -91,31 +91,24 @@ export function Sidebar({ isMobileOpen, setIsMobileOpen }) {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-[#0B0F17] border-r border-slate-800 text-white transition-all duration-300 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-[#0C0709]/95 backdrop-blur-2xl border-r border-[#C84B5C]/20 text-white transition-all duration-300 ${
           isCollapsed ? 'w-20' : 'w-64'
         } ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between h-20 px-5 border-b border-slate-800">
-          <div className="flex items-center gap-3 overflow-hidden">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-blue-600 text-white flex-shrink-0 shadow-sm">
-              <Activity className="w-5 h-5" />
-            </div>
+        <div className="flex items-center justify-between h-20 px-4 border-b border-[#C84B5C]/15">
+          <div className="overflow-hidden">
+            <CadenceLogo compact={isCollapsed} lightText={true} />
             {!isCollapsed && (
-              <div className="leading-tight truncate">
-                <span className="font-extrabold text-base tracking-wide text-white">
-                  DANCE ACADEMY
-                </span>
-                <span className="block text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                  {role || 'MANAGEMENT'} PORTAL
-                </span>
-              </div>
+              <span className="block pl-[52px] -mt-0.5 text-[9px] font-bold tracking-widest text-rose-200/60 uppercase">
+                {role || 'MANAGEMENT'} PORTAL
+              </span>
             )}
           </div>
 
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden lg:flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="hidden lg:flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
           >
             {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
@@ -131,10 +124,10 @@ export function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                 to={item.path}
                 onClick={() => setIsMobileOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      ? 'bg-gradient-to-r from-[#6E1828] to-[#8B1E32] text-white border border-[#C84B5C]/40 shadow-crimson'
+                      : 'text-slate-300/80 hover:text-white hover:bg-white/5'
                   }`
                 }
               >
@@ -146,16 +139,16 @@ export function Sidebar({ isMobileOpen, setIsMobileOpen }) {
         </nav>
 
         {/* User Card & Logout */}
-        <div className="p-4 border-t border-slate-800">
-          <div className="flex items-center gap-3 mb-3 p-2 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="p-4 border-t border-[#C84B5C]/15">
+          <div className="flex items-center gap-3 mb-3 p-2.5 rounded-xl bg-[#180D11] border border-[#C84B5C]/20">
             {user?.profileImage ? (
               <img
                 src={user.profileImage}
                 alt={displayName}
-                className="w-9 h-9 rounded-xl object-cover border border-slate-700 flex-shrink-0"
+                className="w-9 h-9 rounded-xl object-cover border border-[#C84B5C]/30 flex-shrink-0"
               />
             ) : (
-              <div className="w-9 h-9 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 flex items-center justify-center font-bold text-xs uppercase tracking-wider flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#6E1828]/60 text-rose-100 border border-[#C84B5C]/30 flex items-center justify-center font-bold text-xs uppercase tracking-wider flex-shrink-0">
                 {initials}
               </div>
             )}
@@ -165,14 +158,14 @@ export function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                 <p className="text-xs font-bold text-white truncate">
                   {displayName}
                 </p>
-                <p className="text-[10px] text-slate-400 truncate">{user?.email}</p>
+                <p className="text-[10px] text-rose-200/60 truncate">{user?.email}</p>
               </div>
             )}
           </div>
 
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 w-full px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-950/40 hover:text-rose-300 transition"
+            className="flex items-center gap-3 w-full px-3 py-2 rounded-xl text-xs font-semibold text-rose-300 hover:bg-[#6E1828]/40 hover:text-white transition"
           >
             <LogOut className="w-4 h-4 flex-shrink-0" />
             {!isCollapsed && <span>Sign Out</span>}

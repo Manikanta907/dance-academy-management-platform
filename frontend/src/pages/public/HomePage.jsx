@@ -5,22 +5,60 @@ import { eventService } from '../../services/financialAndUtilityServices.js';
 import {
   Activity,
   ArrowRight,
-  Play,
   Award,
   Users,
   Calendar,
-  CheckCircle,
   Star,
   MapPin,
-  Clock,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const HERO_SLIDES = [
+  {
+    eyebrow: 'WELCOME TO CADENCE DANCE ACADEMY',
+    titleLine1: 'Dance Pathway',
+    highlightWord: 'Programme',
+    titleLine2: 'for Students',
+    tagline: 'Learn • Practice • Perform • Grow',
+    description: 'A professional dance ecosystem for all skill levels.',
+    ctaLabel: 'JOIN NOW',
+    ctaLink: '/register',
+  },
+  {
+    eyebrow: 'SMART STUDIO OPERATIONS',
+    titleLine1: 'Master Every',
+    highlightWord: 'Choreography',
+    titleLine2: 'with Precision',
+    tagline: 'Roll Call • Evaluations • Certifications',
+    description: 'Real-time attendance tracking, 4-axis dancer scorecards, and verified certificates.',
+    ctaLabel: 'EXPLORE CLASSES',
+    ctaLink: '/courses',
+  },
+  {
+    eyebrow: 'THE STAGE AWAITS',
+    titleLine1: 'Command the',
+    highlightWord: 'Spotlight',
+    titleLine2: 'Every Season',
+    tagline: 'Ballet • Contemporary • Hip-Hop • Salsa',
+    description: 'Train with world-class soloists across curated studios and seasonal showcases.',
+    ctaLabel: 'SIGN IN',
+    ctaLink: '/login',
+  },
+];
 
 export function HomePage() {
   const [categories, setCategories] = useState([]);
   const [featuredCourses, setFeaturedCourses] = useState([]);
   const [instructors, setInstructors] = useState([]);
   const [events, setEvents] = useState([]);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     async function loadData() {
@@ -73,135 +111,117 @@ export function HomePage() {
     },
   ];
 
+  const slide = HERO_SLIDES[activeSlide];
+
   return (
     <div className="space-y-24 pb-20 overflow-hidden">
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[88vh] flex items-center justify-center pt-8 pb-16 px-6 sm:px-8">
-        {/* Background Gradients & Glow */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-brand-600/20 via-indigo-600/15 to-transparent blur-[120px] rounded-full" />
+      {/* 1. CADENCE BALLERINA STAGE HERO SECTION */}
+      <section className="relative min-h-[86vh] flex items-center bg-[#090506] text-white overflow-hidden">
+        {/* Full-Bleed Ballerina Stage Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-right sm:bg-center bg-no-repeat scale-[1.01]"
+          style={{ backgroundImage: "url('/images/cadence-hero-ballerina.jpg')" }}
+        />
+
+        {/* Atmospheric Stage Scrims so left editorial text stays razor sharp */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090506] via-[#0D0608]/85 sm:via-[#0D0608]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090506] via-transparent to-[#090506]/40" />
+
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 pt-16 pb-20">
+          <div className="max-w-2xl">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.45 }}
+                className="space-y-6"
+              >
+                {/* Eyebrow with crimson line matching reference */}
+                <div className="flex items-center gap-4">
+                  <span className="text-[11px] sm:text-xs font-medium tracking-[0.22em] text-slate-200/90 uppercase">
+                    {slide.eyebrow}
+                  </span>
+                  <span className="h-[1.5px] w-12 sm:w-16 bg-[#C84B5C]" />
+                </div>
+
+                {/* Editorial Serif Display Headline */}
+                <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-white">
+                  {slide.titleLine1} <br />
+                  <span className="text-[#C85A6C]">{slide.highlightWord}</span>{' '}
+                  <span className="text-white">
+                    {slide.titleLine2.split(' ')[0]}
+                  </span>
+                  <br />
+                  <span>{slide.titleLine2.split(' ').slice(1).join(' ')}</span>
+                </h1>
+
+                {/* Subtitle */}
+                <div className="space-y-1.5 pt-1">
+                  <p className="text-sm sm:text-base font-medium text-slate-200 tracking-wide">
+                    {slide.tagline}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-300/80 max-w-md">
+                    {slide.description}
+                  </p>
+                </div>
+
+                {/* Signature Burgundy Pill CTA */}
+                <div className="flex flex-wrap items-center gap-4 pt-4">
+                  <Link
+                    to={slide.ctaLink}
+                    className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#6E1828] hover:bg-[#8B1E32] border border-[#C84B5C]/40 text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-crimson transition active:scale-95"
+                  >
+                    <span>{slide.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  <Link
+                    to="/courses"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/15 backdrop-blur-md border border-white/15 text-slate-200 font-semibold text-xs sm:text-sm transition"
+                  >
+                    <span>Explore Classes</span>
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-          <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800/60 text-brand-700 dark:text-brand-300 text-xs font-bold uppercase tracking-wider"
-            >
-              <Activity className="w-4 h-4 text-brand-500" />
-              The Gold Standard in Dance Education & Management
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]"
-            >
-              Unleash Your Rhythm. <br />
-              <span className="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-500 bg-clip-text text-transparent">
-                Command the Stage.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"
-            >
-              From street-style Hip-Hop and expressive Contemporary to Classical Ballet and Salsa. Experience masterclass training powered by smart scheduling, digital libraries, and real-time performance analytics.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2"
-            >
-              <Link
-                to="/courses"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-sm shadow-xl shadow-brand-500/25 hover:shadow-sm flex items-center justify-center gap-2.5 transition active:scale-95"
-              >
-                <span>Explore Courses</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/register"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-800 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition"
-              >
-                <span>Join Academy</span>
-              </Link>
-            </motion.div>
-
-            {/* Quick Badges */}
-            <div className="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-500 font-semibold">
-              <span className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-500" /> Professional Faculty
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-500" /> QR Instant Attendance
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-500" /> Performance Badges
-              </span>
-            </div>
-          </div>
-
-          {/* Hero Visual 3D Floating Collage */}
-          <div className="lg:col-span-5 relative">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 dark:border-slate-800/80 group"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1000&q=80"
-                alt="Dance Performance"
-                className="w-full h-[480px] object-cover group-hover:scale-105 transition duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
-                <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Masterclass Highlight</span>
-                <h3 className="text-xl font-bold mt-1">Contemporary Floorwork & Dynamics</h3>
-                <p className="text-xs text-slate-300 mt-1">Instructor: Elena Rodriguez • Metropolitan Soloist</p>
-              </div>
-            </motion.div>
-
-            {/* Floating Metric Pill */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-              className="absolute -bottom-6 -left-6 bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-xl border border-slate-100 dark:border-slate-800 flex items-center gap-3.5"
-            >
-              <div className="p-3 bg-brand-500 text-white rounded-xl shadow-md">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-400 font-semibold uppercase">Academy Excellence</p>
-                <p className="text-sm font-extrabold text-slate-900 dark:text-white">98.4% Retention Rate</p>
-              </div>
-            </motion.div>
-          </div>
+        {/* Bottom Carousel Indicator Dots (matching reference UI) */}
+        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Hero slide ${idx + 1}`}
+              onClick={() => setActiveSlide(idx)}
+              className={`h-2.5 rounded-full transition-all duration-300 ${
+                activeSlide === idx
+                  ? 'w-7 bg-[#E06D7E] shadow-[0_0_10px_rgba(224,109,126,0.85)]'
+                  : 'w-2.5 bg-white/35 hover:bg-white/60'
+              }`}
+            />
+          ))}
         </div>
       </section>
 
       {/* 2. STATS SECTION */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm">
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 -mt-10 relative z-20">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-8 sm:p-10 rounded-3xl bg-white/95 dark:bg-[#160C0F]/90 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/25 shadow-float">
           {stats.map((s, idx) => {
             const Icon = s.icon;
             return (
               <div key={idx} className="flex items-center gap-4">
-                <div className="p-3.5 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400">
+                <div className="p-3.5 rounded-2xl bg-brand-50 dark:bg-[#6E1828]/40 text-brand-600 dark:text-brand-300 border border-brand-200/50 dark:border-[#C84B5C]/25">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  <h4 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
                     {s.value}
                   </h4>
-                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-rose-200/65 mt-0.5">
                     {s.label}
                   </p>
                 </div>
@@ -214,13 +234,13 @@ export function HomePage() {
       {/* 3. DANCE CATEGORIES */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-extrabold tracking-widest text-brand-600 dark:text-brand-400 uppercase">
+          <span className="text-xs font-extrabold tracking-[0.22em] text-brand-600 dark:text-brand-400 uppercase">
             Curated Styles
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
             Explore Dance Categories
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-300/80">
             From high-energy street jams to lyrical classical traditions, find the genre that matches your pulse.
           </p>
         </div>
@@ -230,7 +250,7 @@ export function HomePage() {
             <Link
               key={cat.id}
               to={`/courses?category=${cat.slug}`}
-              className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5 shadow-sm hover:shadow-float hover:border-brand-400/50 transition-all duration-300"
+              className="group relative overflow-hidden rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-5 shadow-sm hover:shadow-float hover:border-[#C84B5C]/60 transition-all duration-300"
             >
               <div className="h-36 overflow-hidden rounded-xl mb-4">
                 <img
@@ -239,7 +259,7 @@ export function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                 />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-600 transition">
+              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-400 transition">
                 {cat.name}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
@@ -254,16 +274,16 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-extrabold tracking-widest text-brand-600 dark:text-brand-400 uppercase">
+            <span className="text-xs font-extrabold tracking-[0.22em] text-brand-600 dark:text-brand-400 uppercase">
               Academic Offerings
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">
               Featured Dance Courses
             </h2>
           </div>
           <Link
             to="/courses"
-            className="text-xs sm:text-sm font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1.5"
+            className="text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-400 hover:text-brand-300 flex items-center gap-1.5"
           >
             <span>View All Courses</span>
             <ArrowRight className="w-4 h-4" />
@@ -274,7 +294,7 @@ export function HomePage() {
           {featuredCourses.map((course) => (
             <div
               key={course.id}
-              className="flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-float transition overflow-hidden group"
+              className="flex flex-col rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm hover:shadow-float transition overflow-hidden group"
             >
               <div className="relative h-48 overflow-hidden">
                 <img
@@ -282,17 +302,17 @@ export function HomePage() {
                   alt={course.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
-                <span className="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full bg-slate-950/70 text-white backdrop-blur-md uppercase tracking-wider">
+                <span className="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full bg-[#0B0607]/80 text-white backdrop-blur-md uppercase tracking-wider border border-white/10">
                   {course.difficultyLevel}
                 </span>
-                <span className="absolute bottom-4 right-4 text-xs font-extrabold px-3 py-1 rounded-full bg-brand-600 text-white shadow-md">
+                <span className="absolute bottom-4 right-4 text-xs font-extrabold px-3.5 py-1 rounded-full bg-[#6E1828] border border-[#C84B5C]/40 text-white shadow-crimson">
                   ${Number(course.fee).toFixed(0)}
                 </span>
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <span className="text-[11px] font-bold text-brand-600 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
                     {course.category?.name}
                   </span>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">
@@ -303,7 +323,7 @@ export function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                <div className="pt-4 border-t border-rose-100/70 dark:border-[#C84B5C]/15 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <span>Duration: {course.durationWeeks} Weeks</span>
                   <span>Max: {course.capacity} Seats</span>
                 </div>
@@ -316,13 +336,13 @@ export function HomePage() {
       {/* 5. MASTER INSTRUCTORS */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-extrabold tracking-widest text-brand-600 dark:text-brand-400 uppercase">
+          <span className="text-xs font-extrabold tracking-[0.22em] text-brand-600 dark:text-brand-400 uppercase">
             World-Renowned Faculty
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
             Learn from the Masters
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-300/80">
             Our faculty brings international concert solo, Broadway, and championship street experience straight to the studio.
           </p>
         </div>
@@ -331,12 +351,12 @@ export function HomePage() {
           {instructors.map((ins) => (
             <div
               key={ins.id}
-              className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 shadow-sm hover:shadow-float text-center space-y-4"
+              className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 shadow-sm hover:shadow-float text-center space-y-4 transition"
             >
               <img
                 src={ins.profileImage || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80'}
                 alt={ins.fullName}
-                className="w-28 h-28 rounded-full object-cover mx-auto ring-4 ring-brand-100 dark:ring-brand-950 shadow-md"
+                className="w-28 h-28 rounded-full object-cover mx-auto ring-4 ring-brand-200/70 dark:ring-[#8B1E32]/60 shadow-md"
               />
               <div>
                 <h4 className="text-lg font-bold text-slate-900 dark:text-white">{ins.fullName}</h4>
@@ -357,14 +377,14 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-extrabold tracking-widest text-brand-600 dark:text-brand-400 uppercase">
+            <span className="text-xs font-extrabold tracking-[0.22em] text-brand-600 dark:text-brand-400 uppercase">
               Competitions & Showcases
             </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">
               Upcoming Events
             </h2>
           </div>
-          <Link to="/events" className="text-xs font-bold text-brand-600 flex items-center gap-1">
+          <Link to="/events" className="text-xs font-bold text-brand-600 dark:text-brand-400 flex items-center gap-1">
             <span>All Events</span> <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -373,7 +393,7 @@ export function HomePage() {
           {events.map((ev) => (
             <div
               key={ev.id}
-              className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 flex flex-col sm:flex-row gap-6 shadow-sm hover:shadow-float transition"
+              className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 flex flex-col sm:flex-row gap-6 shadow-sm hover:shadow-float transition"
             >
               <img
                 src={ev.image || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80'}
@@ -382,15 +402,15 @@ export function HomePage() {
               />
               <div className="flex-1 flex flex-col justify-between space-y-2">
                 <div>
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 uppercase">
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-brand-50 dark:bg-[#6E1828]/40 text-brand-600 dark:text-brand-300 uppercase">
                     {ev.eventType}
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white mt-2">
                     {ev.title}
                   </h4>
-                  <p className="text-xs text-slate-500 mt-1 line-clamp-2">{ev.description}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{ev.description}</p>
                 </div>
-                <div className="text-[11px] text-slate-500 space-y-1">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
                   <div className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-brand-500" />
                     <span>{new Date(ev.eventDate).toLocaleDateString()}</span>
@@ -409,10 +429,10 @@ export function HomePage() {
       {/* 7. STUDENT TESTIMONIALS */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-extrabold tracking-widest text-brand-600 uppercase">
+          <span className="text-xs font-extrabold tracking-[0.22em] text-brand-600 dark:text-brand-400 uppercase">
             Voices of the Academy
           </span>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             Student Success Stories
           </h2>
         </div>
@@ -421,7 +441,7 @@ export function HomePage() {
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-6"
+              className="p-8 rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex flex-col justify-between space-y-6"
             >
               <div className="space-y-3">
                 <div className="flex text-amber-400">
@@ -434,7 +454,7 @@ export function HomePage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-3 pt-4 border-t border-rose-100 dark:border-[#C84B5C]/15">
                 <img src={t.avatar} alt={t.name} className="w-10 h-10 rounded-full object-cover" />
                 <div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">{t.name}</h4>
@@ -448,10 +468,14 @@ export function HomePage() {
 
       {/* 8. CTA SECTION */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="relative rounded-3xl bg-gradient-to-tr from-slate-950 to-slate-900 p-10 sm:p-16 text-center text-white overflow-hidden shadow-2xl">
+        <div
+          className="relative rounded-3xl bg-[#11080A] border border-[#C84B5C]/30 p-10 sm:p-16 text-center text-white overflow-hidden shadow-2xl bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/cadence-stage-backdrop.jpg')" }}
+        >
+          <div className="absolute inset-0 bg-[#0B0607]/65" />
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-              Ready to Step into the Spotlight?
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
+              Ready to Step into the <span className="text-[#E06D7E]">Spotlight?</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-300">
               Join hundreds of dancers training daily in state-of-the-art studios. Register today or contact our admissions team for studio auditions.
@@ -459,13 +483,13 @@ export function HomePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <Link
                 to="/register"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-brand-500/30"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#6E1828] hover:bg-[#8B1E32] border border-[#C84B5C]/40 text-white font-bold text-xs uppercase tracking-wider shadow-crimson transition"
               >
-                Register as Student
+                Register as Student →
               </Link>
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold text-xs uppercase tracking-wider border border-white/20 transition"
               >
                 Contact Admissions
               </Link>

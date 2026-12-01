@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#F8FAFC] text-slate-800 font-sans antialiased;
+    @apply bg-[#FBF6F7] text-slate-800 dark:bg-[#0B0607] dark:text-slate-100 font-sans antialiased;
   }
 }
 
@@ -17,24 +17,32 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: rgba(139, 30, 50, 0.45);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: rgba(200, 75, 92, 0.75);
 }
 
-/* Glassmorphism helpers */
+/* Stage Backdrop & Silk Ribbon Glassmorphism helpers */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 250, 251, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(139, 30, 50, 0.14);
 }
 
 .dark .glass-panel {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(20, 11, 14, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(200, 75, 92, 0.2);
+}
+
+.cadence-stage-bg {
+  background-color: #0b0607;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 75% 20%, rgba(139, 30, 50, 0.26), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 15% 80%, rgba(110, 24, 40, 0.22), transparent 60%),
+    linear-gradient(180deg, rgba(11, 6, 7, 0.92) 0%, rgba(18, 9, 12, 0.96) 100%);
 }

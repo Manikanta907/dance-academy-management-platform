@@ -27,7 +27,7 @@ export function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Info Column */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-8 shadow-sm space-y-6">
+          <div className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 p-8 shadow-sm space-y-6">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Studio Headquarters</h3>
             <div className="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
               <div className="flex items-start gap-3">
@@ -55,7 +55,7 @@ export function ContactPage() {
 
         {/* Form Column */}
         <div className="lg:col-span-7">
-          <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-8 sm:p-10 shadow-sm">
+          <div className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 p-8 sm:p-10 shadow-sm">
             {submitted ? (
               <div className="text-center py-12 space-y-4">
                 <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mx-auto">
@@ -109,7 +109,7 @@ export function ContactPage() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 hover:from-violet-700 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] hover:bg-[#6E1828] text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   <span>Send Message</span>

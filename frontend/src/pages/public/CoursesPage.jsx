@@ -94,7 +94,7 @@ export function CoursesPage() {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center gap-4">
+      <div className="p-4 sm:p-6 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 shadow-sm flex flex-col md:flex-row items-center gap-4">
         {/* Search */}
         <div className="relative flex-1 w-full">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -155,7 +155,7 @@ export function CoursesPage() {
           {courses.map((course) => (
             <div
               key={course.id}
-              className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-float transition overflow-hidden flex flex-col justify-between group"
+              className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 shadow-sm hover:shadow-float transition overflow-hidden flex flex-col justify-between group"
             >
               <div>
                 <div className="relative h-52 overflow-hidden">
@@ -186,7 +186,7 @@ export function CoursesPage() {
                     {course.description}
                   </p>
 
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs text-slate-500">
+                  <div className="pt-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20 grid grid-cols-2 gap-2 text-xs text-slate-500">
                     <span className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-slate-400" /> {course.durationWeeks} Weeks
                     </span>
@@ -200,7 +200,7 @@ export function CoursesPage() {
               <div className="p-6 pt-0">
                 <button
                   onClick={() => handleEnrollClick(course)}
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 hover:from-violet-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md hover:shadow-sm transition active:scale-98"
+                  className="w-full py-3 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] hover:bg-[#6E1828] text-white font-bold text-xs shadow-md hover:shadow-sm transition active:scale-98"
                 >
                   Enroll in Course
                 </button>
@@ -220,7 +220,7 @@ export function CoursesPage() {
           maxWidth="max-w-md"
         >
           <div className="space-y-5">
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-rose-200/50 dark:border-[#C84B5C]/20 space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-500">Course Fee:</span>
                 <span className="font-bold text-slate-900 dark:text-white">${Number(selectedCourse.fee).toFixed(2)}</span>
@@ -261,7 +261,7 @@ export function CoursesPage() {
             <button
               onClick={handleConfirmEnrollment}
               disabled={isEnrolling || !selectedCourse.batches?.length}
-              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 hover:from-violet-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md transition disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] hover:bg-[#6E1828] text-white font-bold text-xs shadow-md transition disabled:opacity-50"
             >
               {isEnrolling ? 'Processing Enrollment...' : 'Confirm Enrollment'}
             </button>

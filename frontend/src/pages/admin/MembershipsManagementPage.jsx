@@ -107,7 +107,7 @@ export function MembershipsManagementPage() {
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-8 shadow-sm flex flex-col justify-between space-y-6 relative overflow-hidden"
+            className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 p-8 shadow-sm flex flex-col justify-between space-y-6 relative overflow-hidden"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -127,7 +127,7 @@ export function MembershipsManagementPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <div className="pt-4 border-t border-rose-200/50 dark:border-[#C84B5C]/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 {plan.benefits}
               </div>
             </div>
@@ -239,7 +239,7 @@ export function MembershipsManagementPage() {
             />
           </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
             <button
               type="button"
               onClick={() => setIsPlanModalOpen(false)}
@@ -295,7 +295,7 @@ export function MembershipsManagementPage() {
             </select>
           </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
             <button
               type="button"
               onClick={() => setIsAssignModalOpen(false)}

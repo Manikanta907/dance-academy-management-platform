@@ -105,7 +105,7 @@ export function AttendanceManagementPage() {
       </div>
 
       {/* Session Selector Toolbar */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="p-6 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="w-full md:w-96 space-y-1.5">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
             Select Class Session

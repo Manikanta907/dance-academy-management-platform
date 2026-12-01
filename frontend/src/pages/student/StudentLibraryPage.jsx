@@ -53,7 +53,7 @@ export function StudentLibraryPage() {
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#140A0D]/95 via-[#250E15]/90 to-[#140A0D]/95 border border-[#C84B5C]/25 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 text-xs font-bold uppercase tracking-wider">
             <Activity className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ export function StudentLibraryPage() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-4 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm">
         <div className="relative w-full sm:w-72">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
@@ -114,7 +114,7 @@ export function StudentLibraryPage() {
             placeholder="Search exercises, titles..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C84B5C]"
           />
         </div>
 
@@ -123,7 +123,7 @@ export function StudentLibraryPage() {
           <select
             value={selectedCourse}
             onChange={(e) => setSelectedCourse(e.target.value)}
-            className="w-full sm:w-auto px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full sm:w-auto px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C84B5C]"
           >
             <option value="ALL">All Enrolled Courses</option>
             {courses.map((c) => (
@@ -143,7 +143,7 @@ export function StudentLibraryPage() {
           ))}
         </div>
       ) : filteredResources.length === 0 ? (
-        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 space-y-4">
+        <div className="p-12 text-center bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 space-y-4">
           <FolderOpen className="w-12 h-12 text-slate-400 mx-auto" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">No learning resources found</h3>
           <p className="text-sm text-slate-500 max-w-sm mx-auto">
@@ -158,7 +158,7 @@ export function StudentLibraryPage() {
             return (
               <div
                 key={res.id}
-                className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Thumbnail / Header */}
@@ -172,7 +172,7 @@ export function StudentLibraryPage() {
                     ) : (
                       <div className="text-center text-white/80 p-4">
                         {isVideo ? (
-                          <Video className="w-12 h-12 text-indigo-400 mx-auto mb-2 opacity-80" />
+                          <Video className="w-12 h-12 text-brand-300 mx-auto mb-2 opacity-80" />
                         ) : (
                           <FileText className="w-12 h-12 text-teal-400 mx-auto mb-2 opacity-80" />
                         )}
@@ -185,7 +185,7 @@ export function StudentLibraryPage() {
                     {isVideo && (
                       <button
                         onClick={() => setActiveVideo(res)}
-                        className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-indigo-600/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-indigo-500 transition active:scale-95"
+                        className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-indigo-600/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#8B1E32] transition active:scale-95"
                       >
                         <PlayCircle className="w-8 h-8" />
                       </button>
@@ -198,7 +198,7 @@ export function StudentLibraryPage() {
 
                   {/* Body Content */}
                   <div className="p-5 space-y-2">
-                    <h3 className="font-extrabold text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition line-clamp-1">
+                    <h3 className="font-extrabold text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-brand-300 transition line-clamp-1">
                       {res.title}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
@@ -212,7 +212,7 @@ export function StudentLibraryPage() {
                   {isVideo ? (
                     <button
                       onClick={() => setActiveVideo(res)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition flex items-center justify-center gap-2"
+                      className="w-full py-2.5 px-4 rounded-xl bg-brand-50 dark:bg-[#6E1828]/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-brand-600 dark:text-brand-300 text-xs font-bold transition flex items-center justify-center gap-2"
                     >
                       <PlayCircle className="w-4 h-4" />
                       Watch Choreography Video

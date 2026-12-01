@@ -343,7 +343,7 @@ export function BatchesManagementPage() {
             </select>
           </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}

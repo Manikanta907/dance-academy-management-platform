@@ -132,7 +132,7 @@ export function InstructorsManagementPage() {
         </Button>
       </div>
 
-      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm">
+      <div className="p-4 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 shadow-sm">
         <div className="relative w-full max-w-md">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
@@ -315,7 +315,7 @@ export function InstructorsManagementPage() {
             />
           </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
@@ -343,7 +343,7 @@ export function InstructorsManagementPage() {
               "{selectedInstructor.bio}"
             </p>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <div className="pt-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20 space-y-2">
               <h4 className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">
                 Assigned Courses ({selectedInstructor.courses?.length || 0})
               </h4>

@@ -62,7 +62,7 @@ export function EventsPage() {
         {events.map((ev) => (
           <div
             key={ev.id}
-            className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-float transition overflow-hidden flex flex-col justify-between"
+            className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 shadow-sm hover:shadow-float transition overflow-hidden flex flex-col justify-between"
           >
             <div>
               <div className="relative h-60 overflow-hidden">
@@ -83,7 +83,7 @@ export function EventsPage() {
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">{ev.title}</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{ev.description}</p>
 
-                <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-brand-500" />
                     <span>{new Date(ev.eventDate).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
@@ -109,7 +109,7 @@ export function EventsPage() {
               <button
                 onClick={() => handleRegister(ev.id)}
                 disabled={registeringId === ev.id}
-                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 hover:from-violet-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md transition disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] hover:bg-[#6E1828] text-white font-bold text-xs shadow-md transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <Ticket className="w-4 h-4" />
                 <span>{registeringId === ev.id ? 'Registering...' : 'Register for Event'}</span>

@@ -70,14 +70,14 @@ export function ReportsPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="p-6 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Report Type Selector Tabs */}
         <div className="flex items-center gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl w-full md:w-auto">
           <button
             onClick={() => setReportType('enrollment')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
               reportType === 'enrollment'
-                ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm'
+                ? 'bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl text-brand-600 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -87,7 +87,7 @@ export function ReportsPage() {
             onClick={() => setReportType('revenue')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
               reportType === 'revenue'
-                ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm'
+                ? 'bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl text-brand-600 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -97,7 +97,7 @@ export function ReportsPage() {
             onClick={() => setReportType('attendance')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
               reportType === 'attendance'
-                ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm'
+                ? 'bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl text-brand-600 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >

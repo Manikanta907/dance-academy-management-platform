@@ -78,7 +78,7 @@ export function StudentPaymentsPage() {
       {/* Header Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-brand-200 border border-blue-500/30 text-xs font-bold uppercase tracking-wider">
             <Receipt className="w-3.5 h-3.5" />
             Academy Billing & Receipts
           </div>
@@ -91,7 +91,7 @@ export function StudentPaymentsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => handleOpenQrModal(null)}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#6E1828] hover:bg-[#8B1E32] active:bg-[#56121F] text-white font-bold text-sm shadow-lg shadow-crimson transition transform hover:-translate-y-0.5"
           >
             <QrCode className="w-4 h-4" />
             <span>Pay Fees via QR</span>
@@ -101,7 +101,7 @@ export function StudentPaymentsPage() {
 
       {/* Overview Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-6 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Total Amount Settled
@@ -116,7 +116,7 @@ export function StudentPaymentsPage() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-6 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Pending Dues
@@ -128,7 +128,7 @@ export function StudentPaymentsPage() {
               {pendingAmount > 0 ? (
                 <button
                   onClick={() => handleOpenQrModal(pendingPayments[0])}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-300 hover:underline"
                 >
                   <span>Pay dues now via QR</span>
                   <ArrowUpRight className="w-3 h-3" />
@@ -143,17 +143,17 @@ export function StudentPaymentsPage() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-6 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Active Memberships
             </p>
-            <h3 className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">
+            <h3 className="text-3xl font-extrabold text-brand-600 dark:text-brand-300 mt-1">
               {memberships.filter((m) => m.status === 'ACTIVE').length}
             </h3>
             <p className="text-xs text-slate-400 mt-1">Studio access tier</p>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-brand-600 dark:text-brand-300 flex items-center justify-center">
             <ShieldCheck className="w-7 h-7" />
           </div>
         </div>
@@ -167,7 +167,7 @@ export function StudentPaymentsPage() {
             {memberships.map((m) => (
               <div
                 key={m.id}
-                className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-rose-200/60 dark:border-[#C84B5C]/20 flex items-center justify-between"
               >
                 <div>
                   <h4 className="font-bold text-slate-900 dark:text-white">
@@ -187,7 +187,7 @@ export function StudentPaymentsPage() {
       )}
 
       {/* Transactions Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm space-y-4 p-6">
+      <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 overflow-hidden shadow-sm space-y-4 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
@@ -219,7 +219,7 @@ export function StudentPaymentsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-rose-200/60 dark:border-[#C84B5C]/20">
                 <tr>
                   <th className="px-6 py-4">Receipt / Trans #</th>
                   <th className="px-6 py-4">Course / Description</th>
@@ -263,7 +263,7 @@ export function StudentPaymentsPage() {
                           type="button"
                           onClick={() => handleDownloadReceipt(p)}
                           disabled={downloadingId === p.id}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-xs font-bold transition disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-brand-600 dark:text-brand-300 text-xs font-bold transition disabled:opacity-50"
                         >
                           {downloadingId === p.id ? (
                             <>

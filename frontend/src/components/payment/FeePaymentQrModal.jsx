@@ -166,11 +166,11 @@ export function FeePaymentQrModal({ isOpen, onClose, targetPayment = null, onSuc
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800">
+      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-3xl shadow-2xl border border-rose-200/60 dark:border-[#C84B5C]/20">
         {/* Modal Header */}
         <div className="px-6 py-5 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-[#6E1828]/40 border border-[#C84B5C]/40 flex items-center justify-center text-brand-300">
               <QrCode className="w-5 h-5" />
             </div>
             <div>
@@ -206,7 +206,7 @@ export function FeePaymentQrModal({ isOpen, onClose, targetPayment = null, onSuc
               </div>
 
               {/* Settlement Summary Card */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-left space-y-2 text-xs">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-rose-200/60 dark:border-[#C84B5C]/20 text-left space-y-2 text-xs">
                 <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span>Receipt Number:</span>
                   <span className="font-mono font-bold text-slate-900 dark:text-white">
@@ -233,7 +233,7 @@ export function FeePaymentQrModal({ isOpen, onClose, targetPayment = null, onSuc
                   type="button"
                   onClick={handleDownloadReceipt}
                   disabled={downloading}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] active:bg-[#56121F] text-white font-bold text-sm shadow-lg shadow-crimson transition disabled:opacity-50"
                 >
                   {downloading ? (
                     <>
@@ -293,7 +293,7 @@ export function FeePaymentQrModal({ isOpen, onClose, targetPayment = null, onSuc
               )}
 
               {/* QR Code Presentation Box */}
-              <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+              <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-rose-200/60 dark:border-[#C84B5C]/20">
                 <div className="shrink-0 p-2.5 bg-white rounded-2xl shadow-sm border border-slate-200/80">
                   {qrDataUrl ? (
                     <img
@@ -320,7 +320,7 @@ export function FeePaymentQrModal({ isOpen, onClose, targetPayment = null, onSuc
 
                   <div className="space-y-1">
                     <span className="text-[11px] font-medium text-slate-500">Scan via Any UPI / Banking App</span>
-                    <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+                    <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-slate-200 dark:border-slate-700 text-xs">
                       <span className="font-mono text-slate-700 dark:text-slate-300 select-all truncate">
                         fees@danceacademy.org
                       </span>
@@ -351,7 +351,7 @@ export function FeePaymentQrModal({ isOpen, onClose, targetPayment = null, onSuc
                   <button
                     type="button"
                     onClick={handleAutoGenerateRef}
-                    className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-[11px] font-semibold text-brand-600 dark:text-brand-300 hover:underline"
                   >
                     Auto-Fill Mock UTR
                   </button>
@@ -381,7 +381,7 @@ export function FeePaymentQrModal({ isOpen, onClose, targetPayment = null, onSuc
                 <button
                   type="submit"
                   disabled={submitting || !transactionRef.trim()}
-                  className="flex-2 w-full py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-2 w-full py-3 px-5 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] active:bg-[#56121F] text-white font-bold text-xs shadow-md shadow-crimson transition flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {submitting ? (
                     <>

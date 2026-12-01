@@ -161,7 +161,7 @@ export function StudentsManagementPage() {
       </div>
 
       {/* Search & Filters */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+      <div className="p-4 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 shadow-sm flex flex-col sm:flex-row items-center gap-4">
         <div className="relative flex-1 w-full">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
@@ -265,14 +265,14 @@ export function StudentsManagementPage() {
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 disabled:opacity-40"
+              className="px-3 py-1.5 rounded-lg border border-rose-200/60 dark:border-[#C84B5C]/20 disabled:opacity-40"
             >
               Previous
             </button>
             <button
               onClick={() => setPage((p) => Math.min(meta.totalPages, p + 1))}
               disabled={page === meta.totalPages}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 disabled:opacity-40"
+              className="px-3 py-1.5 rounded-lg border border-rose-200/60 dark:border-[#C84B5C]/20 disabled:opacity-40"
             >
               Next
             </button>
@@ -421,7 +421,7 @@ export function StudentsManagementPage() {
             </div>
           </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
             <button
               type="button"
               onClick={() => setIsAddEditModalOpen(false)}
@@ -447,7 +447,7 @@ export function StudentsManagementPage() {
         >
           <div className="space-y-6 max-h-[75vh] overflow-y-auto pr-1">
             {/* Top Info Banner */}
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-rose-200/50 dark:border-[#C84B5C]/20">
               <img
                 src={selectedProfile.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
                 className="w-16 h-16 rounded-2xl object-cover ring-2 ring-brand-500/30"
@@ -478,7 +478,7 @@ export function StudentsManagementPage() {
                 {selectedProfile.enrollments?.map((enr) => (
                   <div
                     key={enr.id}
-                    className="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between text-xs"
+                    className="p-3.5 rounded-xl border border-rose-200/50 dark:border-[#C84B5C]/20 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl flex items-center justify-between text-xs"
                   >
                     <div>
                       <p className="font-bold text-slate-900 dark:text-white">{enr.course.title}</p>
@@ -499,7 +499,7 @@ export function StudentsManagementPage() {
               </h4>
               <div className="space-y-2">
                 {selectedProfile.evaluations?.map((ev) => (
-                  <div key={ev.id} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs space-y-1.5">
+                  <div key={ev.id} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-rose-200/50 dark:border-[#C84B5C]/20 text-xs space-y-1.5">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-slate-900 dark:text-white">{ev.course.title}</span>
                       <span className="font-extrabold text-brand-600 text-sm">{ev.overallScore}/100</span>

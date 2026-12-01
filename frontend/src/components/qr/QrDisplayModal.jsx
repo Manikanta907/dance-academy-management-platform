@@ -14,7 +14,7 @@ export function QrDisplayModal({ isOpen, onClose, qrData }) {
       maxWidth="max-w-md"
     >
       <div className="py-2 text-center space-y-5">
-        <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 text-left space-y-1.5">
+        <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-rose-200/50 dark:border-[#C84B5C]/20 text-left space-y-1.5">
           <h4 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
             <Activity className="w-4 h-4 text-brand-500" />
             {qrData.sessionTitle}

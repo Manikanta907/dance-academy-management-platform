@@ -111,9 +111,9 @@ export function InstructorSchedulePage() {
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#140A0D]/95 via-[#250E15]/90 to-[#140A0D]/95 border border-[#C84B5C]/25 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6E1828]/45 text-[#F1A6B3] border border-[#C84B5C]/35 text-xs font-bold uppercase tracking-wider">
             <Activity className="w-3.5 h-3.5" />
             Instructor Calendar
           </div>
@@ -125,7 +125,7 @@ export function InstructorSchedulePage() {
 
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xl shadow-indigo-500/25 transition active:scale-95"
+          className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#6E1828] hover:bg-[#8B1E32] text-white font-bold text-sm shadow-xl shadow-crimson transition active:scale-95"
         >
           <Plus className="w-5 h-5" />
           <span>Schedule Rehearsal</span>
@@ -133,13 +133,13 @@ export function InstructorSchedulePage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-4 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setFilterMode('upcoming')}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
               filterMode === 'upcoming'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                ? 'bg-[#6E1828] text-white shadow-md shadow-crimson'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
@@ -149,7 +149,7 @@ export function InstructorSchedulePage() {
             onClick={() => setFilterMode('all')}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
               filterMode === 'all'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                ? 'bg-[#6E1828] text-white shadow-md shadow-crimson'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
@@ -158,7 +158,7 @@ export function InstructorSchedulePage() {
         </div>
 
         <span className="text-xs text-slate-500 font-medium">
-          Showing <span className="font-bold text-indigo-600 dark:text-indigo-400">{filteredSessions.length}</span> sessions
+          Showing <span className="font-bold text-brand-600 dark:text-brand-300">{filteredSessions.length}</span> sessions
         </span>
       </div>
 
@@ -170,7 +170,7 @@ export function InstructorSchedulePage() {
           ))}
         </div>
       ) : filteredSessions.length === 0 ? (
-        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 space-y-4">
+        <div className="p-12 text-center bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 space-y-4">
           <Calendar className="w-12 h-12 text-slate-400 mx-auto" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">No sessions found</h3>
           <p className="text-sm text-slate-500 max-w-sm mx-auto">
@@ -191,11 +191,11 @@ export function InstructorSchedulePage() {
             return (
               <div
                 key={session.id}
-                className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
+                    <span className="text-xs font-bold text-brand-600 dark:text-brand-300 bg-brand-50 dark:bg-[#6E1828]/40 px-2.5 py-0.5 rounded-full border border-brand-200 dark:border-[#C84B5C]/30">
                       {session.batch?.course?.name || 'Dance Class'}
                     </span>
                     <Badge variant={session.status === 'COMPLETED' ? 'success' : 'info'}>
@@ -203,18 +203,21 @@ export function InstructorSchedulePage() {
                     </Badge>
                   </div>
 
-                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition mb-3">
+                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-brand-300 transition mb-3">
                     {session.batch?.name || session.title || 'Studio Rehearsal'}
                   </h3>
 
                   <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-indigo-500" />
+                      <Calendar className="w-4 h-4 text-brand-400" />
                       <span className="font-semibold text-slate-800 dark:text-slate-200">{dateFormatted}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-amber-500" />
-                      <span>{session.startTime} - {session.endTime}</span>
+                      <span>
+                        {new Date(session.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} -{' '}
+                        {new Date(session.endTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-rose-500" />
@@ -223,10 +226,10 @@ export function InstructorSchedulePage() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+                <div className="mt-6 pt-4 border-t border-rose-200/50 dark:border-[#C84B5C]/20 flex items-center gap-2">
                   <button
                     onClick={() => setSelectedSessionForQr(session)}
-                    className="flex-1 py-2 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2 px-3 rounded-xl bg-brand-50 dark:bg-[#6E1828]/40 hover:bg-indigo-100 text-brand-600 dark:text-brand-300 text-xs font-bold transition flex items-center justify-center gap-1.5"
                   >
                     <QrCode className="w-4 h-4" />
                     Display QR
@@ -234,7 +237,7 @@ export function InstructorSchedulePage() {
 
                   <Link
                     to={`/instructor/attendance?sessionId=${session.id}`}
-                    className="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20"
+                    className="flex-1 py-2 px-3 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm shadow-crimson"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     Attendance
@@ -348,7 +351,7 @@ export function InstructorSchedulePage() {
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
             <button
               type="button"
               onClick={() => setIsAddModalOpen(false)}
@@ -359,7 +362,7 @@ export function InstructorSchedulePage() {
             <button
               type="submit"
               disabled={formSubmitting}
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] text-white font-bold text-sm shadow-md shadow-crimson disabled:opacity-50"
             >
               {formSubmitting ? 'Checking Conflicts...' : 'Schedule Session'}
             </button>

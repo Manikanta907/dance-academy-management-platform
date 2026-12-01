@@ -60,18 +60,22 @@ export function InstructorDashboardPage() {
 
   return (
     <div className="space-y-10">
-      {/* Welcome Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-slate-950 to-slate-900 p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-widest inline-flex items-center gap-1.5">
+      {/* Welcome Banner with Cadence Stage Backdrop */}
+      <div
+        className="relative overflow-hidden rounded-3xl bg-[#11080A] border border-[#C84B5C]/30 p-8 sm:p-10 text-white shadow-float flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/cadence-hero-ballerina.jpg')" }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0607]/95 via-[#13080B]/85 to-[#13080B]/45 pointer-events-none" />
+        <div className="relative z-10 space-y-2 max-w-xl">
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#6E1828]/50 text-[#F1A6B3] border border-[#C84B5C]/35 uppercase tracking-widest inline-flex items-center gap-1.5">
             <GraduationCap className="w-3.5 h-3.5" />
-            Instructor Studio Portal
+            Cadence Instructor Studio
           </span>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            Welcome back, {stats?.profile?.fullName || user?.email?.split('@')[0]}!
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight">
+            Welcome back, <span className="text-[#E06D7E]">{stats?.profile?.fullName || user?.email?.split('@')[0]}!</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
-            Instructor ID: <span className="font-mono font-bold text-indigo-400">{stats?.profile?.instructorId || 'INS-001'}</span> • Directing {stats?.activeBatchesCount || 0} batches & {stats?.totalStudentsMentored || 0} aspiring dancers
+            Instructor ID: <span className="font-mono font-bold text-[#F1A6B3]">{stats?.profile?.instructorId || 'INS-001'}</span> • Directing {stats?.activeBatchesCount || 0} batches & {stats?.totalStudentsMentored || 0} aspiring dancers
           </p>
         </div>
 
@@ -79,7 +83,7 @@ export function InstructorDashboardPage() {
         {nextSession && (
           <button
             onClick={() => setSelectedSessionForQr(nextSession)}
-            className="px-6 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-xl shadow-brand-500/25 flex items-center gap-3 transition active:scale-95 flex-shrink-0"
+            className="relative z-10 px-6 py-3.5 rounded-full bg-[#6E1828] hover:bg-[#8B1E32] border border-[#C84B5C]/45 text-white font-extrabold text-xs sm:text-sm shadow-crimson flex items-center gap-3 transition active:scale-95 flex-shrink-0"
           >
             <QrCode className="w-5 h-5" />
             <span>Launch Class QR Check-In</span>
@@ -125,40 +129,47 @@ export function InstructorDashboardPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-indigo-500" />
+              <Calendar className="w-5 h-5 text-brand-400" />
               Upcoming Teaching Schedule
             </h2>
             <Link
               to="/instructor/schedule"
-              className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-brand-600 dark:text-brand-300 hover:underline flex items-center gap-1"
             >
               Full Timetable <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {stats?.upcomingSessions?.length === 0 ? (
-            <div className="p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 text-slate-500 text-sm">
+            <div className="p-8 text-center bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 text-slate-500 text-sm">
               No upcoming rehearsal sessions scheduled for today.
             </div>
           ) : (
             <div className="space-y-4">
               {stats?.upcomingSessions?.map((session) => {
-                const dateObj = new Date(session.sessionDate);
-                const dateStr = dateObj.toLocaleDateString('en-US', {
-                  weekday: 'short',
-                  month: 'short',
-                  day: 'numeric',
-                });
+                const startObj = new Date(session.startTime);
+                const endObj = new Date(session.endTime);
+                const dateStr = isNaN(startObj.getTime())
+                  ? 'Scheduled'
+                  : startObj.toLocaleDateString('en-US', {
+                      weekday: 'short',
+                      month: 'short',
+                      day: 'numeric',
+                    });
+                const timeRangeStr =
+                  !isNaN(startObj.getTime()) && !isNaN(endObj.getTime())
+                    ? `${startObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${endObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                    : 'Studio Time';
 
                 return (
                   <div
                     key={session.id}
-                    className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:shadow-md transition"
+                    className="p-5 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:shadow-md transition"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
-                          {session.batch?.course?.name || 'Dance Class'}
+                        <span className="text-xs font-bold text-brand-600 dark:text-brand-300 bg-brand-50 dark:bg-[#6E1828]/40 px-2.5 py-0.5 rounded-full border border-brand-200 dark:border-[#C84B5C]/30">
+                          {session.batch?.course?.title || session.batch?.course?.name || 'Dance Class'}
                         </span>
                         <Badge variant={session.status === 'COMPLETED' ? 'success' : 'info'}>
                           {session.status}
@@ -166,15 +177,15 @@ export function InstructorDashboardPage() {
                       </div>
 
                       <h4 className="font-extrabold text-base text-slate-900 dark:text-white">
-                        {session.batch?.name || 'Studio Rehearsal'}
+                        {session.batch?.name || session.title || 'Studio Rehearsal'}
                       </h4>
 
                       <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
                         <span className="flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-indigo-500" /> {dateStr}
+                          <Calendar className="w-3.5 h-3.5 text-brand-400" /> {dateStr}
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-amber-500" /> {session.startTime} - {session.endTime}
+                          <Clock className="w-3.5 h-3.5 text-amber-500" /> {timeRangeStr}
                         </span>
                         <span className="flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5 text-rose-500" /> {session.classroom?.name || 'Studio Hall'}
@@ -185,7 +196,7 @@ export function InstructorDashboardPage() {
                     <div className="flex items-center gap-2 w-full sm:w-auto">
                       <button
                         onClick={() => setSelectedSessionForQr(session)}
-                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition"
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-50 dark:bg-[#6E1828]/40 hover:bg-indigo-100 text-brand-600 dark:text-brand-300 text-xs font-bold transition"
                       >
                         <QrCode className="w-4 h-4" />
                         Display QR
@@ -193,10 +204,10 @@ export function InstructorDashboardPage() {
 
                       <Link
                         to={`/instructor/attendance?sessionId=${session.id}`}
-                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-sm shadow-indigo-500/20"
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] text-white text-xs font-bold transition shadow-sm shadow-crimson"
                       >
                         <CheckCircle2 className="w-4 h-4" />
-                        Attendance
+                        Roll Call
                       </Link>
                     </div>
                   </div>
@@ -213,7 +224,7 @@ export function InstructorDashboardPage() {
             Recent Evaluations
           </h2>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="p-5 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm space-y-4">
             {stats?.recentEvaluations?.length === 0 ? (
               <p className="text-xs text-slate-500 text-center py-4">No recent student evaluations recorded.</p>
             ) : (
@@ -227,7 +238,7 @@ export function InstructorDashboardPage() {
                       <span className="font-bold text-xs text-slate-900 dark:text-white">
                         {item.student?.fullName || 'Student'}
                       </span>
-                      <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
+                      <span className="text-xs font-extrabold text-brand-600 dark:text-brand-300">
                         {item.overallScore}/100
                       </span>
                     </div>
@@ -248,9 +259,9 @@ export function InstructorDashboardPage() {
           </div>
 
           {/* Quick Actions Panel */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 text-white shadow-xl space-y-3">
+          <div className="p-5 rounded-2xl bg-gradient-to-br from-[#1C0D12] via-[#140A0D] to-[#2B1018] border border-[#C84B5C]/25 text-white shadow-float space-y-3">
             <h3 className="font-extrabold text-sm flex items-center gap-2">
-              <Activity className="w-4 h-4 text-indigo-400" />
+              <Activity className="w-4 h-4 text-[#E06D7E]" />
               Quick Studio Actions
             </h3>
             <div className="space-y-2">

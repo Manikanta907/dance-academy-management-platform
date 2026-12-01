@@ -14,11 +14,11 @@ export function Button({
   const baseStyles = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] select-none';
 
   const variants = {
-    primary: 'bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 hover:from-violet-700 hover:via-indigo-700 hover:to-purple-700 text-white shadow-md hover:shadow-sm focus:ring-brand-500 border border-violet-400/20',
-    secondary: 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700/80 shadow-sm focus:ring-slate-400',
-    outline: 'bg-transparent border border-brand-500/40 text-brand-600 dark:text-brand-400 hover:bg-brand-50/50 dark:hover:bg-brand-950/30 focus:ring-brand-500',
+    primary: 'bg-gradient-to-r from-[#8B1E32] via-[#6E1828] to-[#9E243B] hover:from-[#9E243B] hover:via-[#8B1E32] hover:to-[#6E1828] text-white shadow-crimson hover:shadow-sm focus:ring-brand-500 border border-[#C84B5C]/30',
+    secondary: 'bg-white dark:bg-[#1B0F13] text-slate-800 dark:text-slate-100 hover:bg-rose-50 dark:hover:bg-[#27141B] border border-rose-200/70 dark:border-[#C84B5C]/25 shadow-sm focus:ring-brand-400',
+    outline: 'bg-transparent border border-[#C84B5C]/45 text-brand-600 dark:text-brand-300 hover:bg-brand-50/50 dark:hover:bg-[#6E1828]/30 focus:ring-brand-500',
     danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm hover:shadow-rose-500/20 focus:ring-rose-500',
-    ghost: 'bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 focus:ring-slate-400',
+    ghost: 'bg-transparent hover:bg-rose-50 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 focus:ring-brand-400',
   };
 
   const sizes = {

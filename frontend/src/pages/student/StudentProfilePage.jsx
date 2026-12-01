@@ -123,7 +123,7 @@ export function StudentProfilePage() {
         <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
           {/* Avatar with status indicator */}
           <div className="relative">
-            <div className="w-24 h-24 rounded-2xl bg-blue-600/30 border-2 border-blue-500/40 text-blue-300 font-extrabold text-3xl flex items-center justify-center overflow-hidden shadow-xl shadow-blue-900/30">
+            <div className="w-24 h-24 rounded-2xl bg-[#6E1828]/40 border-2 border-[#C84B5C]/40 text-brand-200 font-extrabold text-3xl flex items-center justify-center overflow-hidden shadow-xl shadow-blue-900/30">
               {formData.profileImage ? (
                 <img
                   src={formData.profileImage}
@@ -139,7 +139,7 @@ export function StudentProfilePage() {
 
           <div className="space-y-2 flex-1">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-              <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 font-mono text-xs font-bold uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-blue-500/20 text-brand-200 border border-blue-500/30 font-mono text-xs font-bold uppercase tracking-wider">
                 {profile?.studentId || 'STUDENT'}
               </span>
               <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
@@ -158,7 +158,7 @@ export function StudentProfilePage() {
 
           {/* Academy ID Badge */}
           <div className="hidden lg:flex flex-col items-center justify-center p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm text-xs space-y-1">
-            <QrCode className="w-8 h-8 text-blue-400" />
+            <QrCode className="w-8 h-8 text-brand-300" />
             <span className="font-mono text-[10px] text-slate-400">STUDENT IDENTIFIER</span>
             <span className="font-mono font-bold text-white">{profile?.studentId}</span>
           </div>
@@ -167,7 +167,7 @@ export function StudentProfilePage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+        <div className="p-5 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm text-center">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Attendance Rate</p>
           <h3 className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
             {attendanceRate}%
@@ -175,23 +175,23 @@ export function StudentProfilePage() {
           <p className="text-[11px] text-slate-400 mt-0.5">Eligibility: ≥75%</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+        <div className="p-5 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm text-center">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Enrolled Courses</p>
-          <h3 className="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">
+          <h3 className="text-2xl font-extrabold text-brand-600 dark:text-brand-300 mt-1">
             {enrollments.length}
           </h3>
           <p className="text-[11px] text-slate-400 mt-0.5">Active curriculums</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+        <div className="p-5 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm text-center">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Certificates</p>
-          <h3 className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">
+          <h3 className="text-2xl font-extrabold text-brand-600 dark:text-brand-300 mt-1">
             {profile?.certificates?.length ?? 0}
           </h3>
           <p className="text-[11px] text-slate-400 mt-0.5">Accredited awards</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+        <div className="p-5 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm text-center">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Settlements</p>
           <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
             {profile?.payments?.filter(p => p.status === 'PAID').length ?? 0}
@@ -203,8 +203,8 @@ export function StudentProfilePage() {
       {/* Main Grid: Edit Information Form & Enrollments */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column: Editable Form */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
-          <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div className="lg:col-span-2 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="border-b border-rose-200/50 dark:border-[#C84B5C]/20 pb-4">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
               Personal Information & Emergency Contacts
             </h2>
@@ -263,7 +263,7 @@ export function StudentProfilePage() {
                   type="email"
                   value={profile?.email || user?.email || ''}
                   disabled
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm font-mono text-slate-500 cursor-not-allowed"
+                  className="w-full px-4 py-2.5 rounded-xl border border-rose-200/60 dark:border-[#C84B5C]/20 bg-slate-50 dark:bg-slate-800/50 text-sm font-mono text-slate-500 cursor-not-allowed"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">Account email managed by academy registrar.</p>
               </div>
@@ -340,7 +340,7 @@ export function StudentProfilePage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs shadow-md shadow-blue-600/20 transition disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] active:bg-[#56121F] text-white font-bold text-xs shadow-md shadow-crimson transition disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -360,9 +360,9 @@ export function StudentProfilePage() {
 
         {/* Right Column: Active Enrollments */}
         <div className="space-y-6">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 shadow-sm space-y-4">
             <h3 className="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <BookOpen className="w-4 h-4 text-brand-600 dark:text-brand-300" />
               <span>Enrolled Curriculums</span>
             </h3>
 
@@ -373,7 +373,7 @@ export function StudentProfilePage() {
                 {enrollments.map((enr) => (
                   <div
                     key={enr.id}
-                    className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2"
+                    className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-rose-200/60 dark:border-[#C84B5C]/20 space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <h4 className="font-bold text-xs text-slate-900 dark:text-white">
@@ -400,9 +400,9 @@ export function StudentProfilePage() {
           </div>
 
           {/* Security & Password Card */}
-          <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div className="p-6 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm space-y-3">
             <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
-              <KeyRound className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <KeyRound className="w-4 h-4 text-brand-600 dark:text-brand-300" />
               <span>Account Security</span>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -419,8 +419,8 @@ export function StudentProfilePage() {
           </div>
 
           {/* Academy Guarantee Card */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white space-y-2 shadow-sm">
-            <div className="flex items-center gap-2 text-xs font-bold text-blue-400">
+          <div className="p-5 rounded-2xl bg-gradient-to-br from-[#160B0E]/95 to-[#250E15]/90 border border-[#C84B5C]/25 text-white space-y-2 shadow-sm">
+            <div className="flex items-center gap-2 text-xs font-bold text-brand-300">
               <Shield className="w-4 h-4" />
               <span>Verified Academy Student</span>
             </div>

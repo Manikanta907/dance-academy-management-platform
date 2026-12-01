@@ -108,7 +108,7 @@ export function InstructorEvaluationsPage() {
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#140A0D]/95 via-[#250E15]/90 to-[#140A0D]/95 border border-[#C84B5C]/25 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-wider">
             <Activity className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export function InstructorEvaluationsPage() {
       </div>
 
       {/* Search Bar */}
-      <div className="flex items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex items-center justify-between gap-4 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-4 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm">
         <div className="relative w-full sm:w-80">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
@@ -138,12 +138,12 @@ export function InstructorEvaluationsPage() {
             placeholder="Search by student name or course..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C84B5C]"
           />
         </div>
 
         <span className="text-xs text-slate-500 font-medium">
-          Showing <span className="font-bold text-indigo-600 dark:text-indigo-400">{filteredEvaluations.length}</span> assessments
+          Showing <span className="font-bold text-brand-600 dark:text-brand-300">{filteredEvaluations.length}</span> assessments
         </span>
       </div>
 
@@ -155,7 +155,7 @@ export function InstructorEvaluationsPage() {
           ))}
         </div>
       ) : filteredEvaluations.length === 0 ? (
-        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 space-y-4">
+        <div className="p-12 text-center bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 space-y-4">
           <Star className="w-12 h-12 text-slate-400 mx-auto" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">No evaluations recorded</h3>
           <p className="text-sm text-slate-500 max-w-sm mx-auto">
@@ -167,11 +167,11 @@ export function InstructorEvaluationsPage() {
           {filteredEvaluations.map((ev) => (
             <div
               key={ev.id}
-              className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4"
+              className="p-6 rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm space-y-4"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rose-200/50 dark:border-[#C84B5C]/20 pb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-sm">
+                  <div className="w-11 h-11 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-brand-600 dark:text-brand-300 flex items-center justify-center font-bold text-sm">
                     {ev.student?.fullName?.charAt(0) || 'D'}
                   </div>
                   <div>
@@ -197,7 +197,7 @@ export function InstructorEvaluationsPage() {
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800 text-center">
                   <p className="text-[11px] font-semibold text-slate-500 uppercase">Rhythm</p>
-                  <p className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">
+                  <p className="text-base font-extrabold text-brand-600 dark:text-brand-300 mt-0.5">
                     {ev.rhythmScore}/100
                   </p>
                 </div>
@@ -218,7 +218,7 @@ export function InstructorEvaluationsPage() {
               {/* Feedback Notes */}
               {ev.feedbackNotes && (
                 <div className="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-xs text-slate-700 dark:text-slate-300">
-                  <span className="font-bold text-indigo-700 dark:text-indigo-300">Coaching Feedback: </span>
+                  <span className="font-bold text-indigo-700 dark:text-brand-200">Coaching Feedback: </span>
                   {ev.feedbackNotes}
                 </div>
               )}
@@ -275,7 +275,7 @@ export function InstructorEvaluationsPage() {
             <div>
               <div className="flex justify-between text-xs font-bold mb-1">
                 <span className="text-slate-700 dark:text-slate-300">Rhythm & Timing Score</span>
-                <span className="text-indigo-600 dark:text-indigo-400">{formData.rhythmScore} / 100</span>
+                <span className="text-brand-600 dark:text-brand-300">{formData.rhythmScore} / 100</span>
               </div>
               <input
                 type="range"
@@ -331,7 +331,7 @@ export function InstructorEvaluationsPage() {
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}

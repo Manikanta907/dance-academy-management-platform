@@ -49,7 +49,7 @@ export function StudentAttendancePage() {
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#140A0D]/95 via-[#250E15]/90 to-[#140A0D]/95 border border-[#C84B5C]/25 p-8 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
             <Activity className="w-3.5 h-3.5" />
@@ -73,7 +73,7 @@ export function StudentAttendancePage() {
       {/* Overview Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Attendance Percentage Card */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-6 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Overall Rate
@@ -93,7 +93,7 @@ export function StudentAttendancePage() {
         </div>
 
         {/* Total Sessions Attended */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-6 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Attended Classes
@@ -103,13 +103,13 @@ export function StudentAttendancePage() {
             </h3>
             <p className="text-xs text-slate-400 mt-1">Out of {data.totalClasses || 0} total sessions</p>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-[#6E1828]/40 text-brand-600 dark:text-brand-300 flex items-center justify-center">
             <CheckCircle2 className="w-7 h-7" />
           </div>
         </div>
 
         {/* Late Check-ins */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-6 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Late Arrivals
@@ -125,7 +125,7 @@ export function StudentAttendancePage() {
         </div>
 
         {/* Absences */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-6 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Missed Classes
@@ -142,7 +142,7 @@ export function StudentAttendancePage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl p-4 rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm">
         <div className="flex items-center gap-2">
           {['ALL', 'PRESENT', 'LATE', 'ABSENT'].map((status) => (
             <button
@@ -150,7 +150,7 @@ export function StudentAttendancePage() {
               onClick={() => setStatusFilter(status)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition ${
                 statusFilter === status
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                  ? 'bg-[#6E1828] text-white shadow-md shadow-crimson'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
@@ -165,7 +165,7 @@ export function StudentAttendancePage() {
       </div>
 
       {/* Attendance Log Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+      <div className="bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20 overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-8 space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -181,7 +181,7 @@ export function StudentAttendancePage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-rose-200/60 dark:border-[#C84B5C]/20">
                 <tr>
                   <th className="px-6 py-4">Date & Time</th>
                   <th className="px-6 py-4">Session / Batch</th>
@@ -212,7 +212,7 @@ export function StudentAttendancePage() {
                         <div className="font-semibold text-slate-800 dark:text-slate-200">
                           {session?.batch?.name || 'Rehearsal Session'}
                         </div>
-                        <div className="text-xs text-indigo-500 font-medium">
+                        <div className="text-xs text-brand-400 font-medium">
                           {session?.batch?.course?.name}
                         </div>
                       </td>
@@ -226,7 +226,7 @@ export function StudentAttendancePage() {
                       </td>
                       <td className="px-6 py-4 text-xs">
                         <span className="inline-flex items-center gap-1.5 font-mono text-slate-500">
-                          <QrCode className="w-3.5 h-3.5 text-indigo-500" />
+                          <QrCode className="w-3.5 h-3.5 text-brand-400" />
                           Validated
                         </span>
                       </td>

@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { prisma } from '../config/db.js';
 
 export class AttendanceService {
@@ -7,19 +8,22 @@ export class AttendanceService {
       include: {
         batch: {
           include: {
+            course: { select: { id: true, title: true } },
             enrollments: {
               where: { status: 'ACTIVE' },
               include: {
                 student: {
-                  select: { id: true, studentId: true, fullName: true, email: true, profileImage: true },
+                  select: { id: true, studentId: true, fullName: true, email: true, phone: true, profileImage: true },
                 },
               },
+              orderBy: { student: { fullName: 'asc' } },
             },
           },
         },
+        instructor: { select: { id: true, fullName: true } },
         attendances: {
           include: {
-            student: { select: { id: true, studentId: true, fullName: true, email: true, profileImage: true } },
+            student: { select: { id: true, studentId: true, fullName: true, email: true, phone: true, profileImage: true } },
           },
         },
       },
@@ -38,6 +42,7 @@ export class AttendanceService {
       return {
         student: enr.student,
         attendanceId: att ? att.id : null,
+        isMarked: Boolean(att),
         status: att ? att.status : 'ABSENT',
         markedVia: att ? att.markedVia : null,
         markedAt: att ? att.markedAt : null,
@@ -51,9 +56,103 @@ export class AttendanceService {
         title: session.title,
         startTime: session.startTime,
         endTime: session.endTime,
+        batchId: session.batch.id,
         batchName: session.batch.name,
+        courseTitle: session.batch.course?.title || '',
+        instructorName: session.instructor?.fullName || '',
       },
       records: studentRecords,
+    };
+  }
+
+  static async startRollCall({ batchId, title, user }) {
+    const batch = await prisma.batch.findUnique({
+      where: { id: batchId },
+      include: {
+        course: { select: { id: true, title: true } },
+        classroom: { select: { id: true, name: true } },
+        instructor: { select: { id: true, fullName: true } },
+      },
+    });
+
+    if (!batch) {
+      throw new Error('Batch not found.');
+    }
+
+    if (user?.role === 'INSTRUCTOR' && user?.instructorId && batch.instructorId !== user.instructorId) {
+      throw new Error('You can only start roll call for your own assigned batches.');
+    }
+
+    const now = new Date();
+    const windowStart = new Date(now.getTime() - 60 * 60 * 1000);
+    const windowEnd = new Date(now.getTime() + 60 * 60 * 1000);
+
+    // Check if an active session already exists around right now for this batch
+    const activeSession = await prisma.classSession.findFirst({
+      where: {
+        batchId,
+        status: { not: 'CANCELLED' },
+        startTime: { lte: windowEnd },
+        endTime: { gte: windowStart },
+      },
+      include: {
+        batch: {
+          select: {
+            id: true,
+            name: true,
+            batchCode: true,
+            course: { select: { id: true, title: true, courseCode: true } },
+          },
+        },
+        instructor: { select: { id: true, fullName: true, specialization: true } },
+        classroom: { select: { id: true, name: true, roomNumber: true } },
+      },
+      orderBy: { startTime: 'desc' },
+    });
+
+    if (activeSession) {
+      return {
+        resumed: true,
+        session: activeSession,
+        message: `Resumed active session "${activeSession.title}" for roll call.`,
+      };
+    }
+
+    const endTime = new Date(now.getTime() + 60 * 60 * 1000);
+    const qrToken = `QR-${crypto.randomBytes(12).toString('hex').toUpperCase()}`;
+    const qrExpiresAt = new Date(endTime.getTime() + 60 * 60 * 1000);
+    const sessionTitle = title?.trim() || `Roll Call — ${batch.name}`;
+
+    const createdSession = await prisma.classSession.create({
+      data: {
+        batchId: batch.id,
+        instructorId: batch.instructorId,
+        classroomId: batch.classroomId,
+        title: sessionTitle,
+        startTime: now,
+        endTime,
+        status: 'SCHEDULED',
+        qrToken,
+        qrExpiresAt,
+      },
+      include: {
+        batch: {
+          select: {
+            id: true,
+            name: true,
+            batchCode: true,
+            course: { select: { id: true, title: true, courseCode: true } },
+          },
+        },
+        instructor: { select: { id: true, fullName: true, specialization: true } },
+        classroom: { select: { id: true, name: true, roomNumber: true } },
+      },
+    });
+
+    return {
+      resumed: false,
+      session: createdSession,
+      message: `Roll call session "${createdSession.title}" started!`,
     };
   }
 

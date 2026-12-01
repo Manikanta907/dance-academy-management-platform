@@ -53,7 +53,7 @@ export function AdminDashboardPage() {
     fetchStats();
   }, []);
 
-  const COLORS = ['#2563EB', '#0284C7', '#0D9488', '#059669', '#D97706', '#475569', '#334155'];
+  const COLORS = ['#8B1E32', '#C84B5C', '#E06D7E', '#D97706', '#10B981', '#56121F', '#F1A6B3'];
 
   if (loading) {
     return (
@@ -90,14 +90,14 @@ export function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin/students"
-            className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 transition"
+            className="px-4 py-2.5 rounded-xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/25 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:border-[#C84B5C]/50 flex items-center gap-2 transition"
           >
-            <Plus className="w-4 h-4 text-brand-600" />
+            <Plus className="w-4 h-4 text-brand-500" />
             <span>Add Student</span>
           </Link>
           <Link
             to="/admin/timetable"
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold shadow-md hover:shadow-sm flex items-center gap-2 transition"
+            className="px-5 py-2.5 rounded-full bg-[#6E1828] hover:bg-[#8B1E32] border border-[#C84B5C]/40 text-white text-xs font-bold shadow-crimson flex items-center gap-2 transition"
           >
             <Calendar className="w-4 h-4" />
             <span>Schedule Session</span>
@@ -140,13 +140,13 @@ export function AdminDashboardPage() {
       {/* Charts Section 1: Revenue & Enrollment Growth */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Monthly Revenue Bar Chart */}
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Monthly Fee Collections</h3>
               <p className="text-xs text-slate-400">Total fees collected compared to monthly budget target</p>
             </div>
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600">
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300">
               Live Data
             </span>
           </div>
@@ -154,27 +154,27 @@ export function AdminDashboardPage() {
           <div className="h-72 w-full pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={charts?.monthlyRevenue || []} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" opacity={0.6} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#C84B5C" opacity={0.18} />
                 <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} />
                 <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} tickFormatter={(val) => `$${val}`} />
                 <Tooltip
                   formatter={(value) => [`$${value}`, 'Amount']}
                   contentStyle={{
-                    backgroundColor: '#0F172A',
+                    backgroundColor: '#160C0F',
                     borderRadius: '12px',
                     color: '#fff',
-                    border: 'none',
+                    border: '1px solid rgba(200,75,92,0.35)',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="revenue" fill="#2563EB" radius={[6, 6, 0, 0]} barSize={32} />
+                <Bar dataKey="revenue" fill="#C84B5C" radius={[6, 6, 0, 0]} barSize={32} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Enrollment Growth Line Chart */}
-        <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm space-y-4">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Student Enrollment Velocity</h3>
             <p className="text-xs text-slate-400">Monthly new dancer signups</p>
@@ -183,24 +183,24 @@ export function AdminDashboardPage() {
           <div className="h-72 w-full pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={charts?.enrollmentGrowth || []} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" opacity={0.6} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#C84B5C" opacity={0.18} />
                 <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} />
                 <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0F172A',
+                    backgroundColor: '#160C0F',
                     borderRadius: '12px',
                     color: '#fff',
-                    border: 'none',
+                    border: '1px solid rgba(200,75,92,0.35)',
                     fontSize: '12px',
                   }}
                 />
                 <Line
                   type="monotone"
                   dataKey="students"
-                  stroke="#0284C7"
+                  stroke="#E06D7E"
                   strokeWidth={3}
-                  dot={{ r: 4, fill: '#0284C7' }}
+                  dot={{ r: 4, fill: '#C84B5C' }}
                   activeDot={{ r: 6 }}
                 />
               </LineChart>
@@ -212,7 +212,7 @@ export function AdminDashboardPage() {
       {/* Charts Section 2: Attendance & Category Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Attendance Area Chart */}
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Attendance Stability Rate</h3>
@@ -225,30 +225,30 @@ export function AdminDashboardPage() {
               <AreaChart data={charts?.attendanceStats || []} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                 <defs>
                   <linearGradient id="presentGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#C84B5C" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#C84B5C" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" opacity={0.6} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#C84B5C" opacity={0.18} />
                 <XAxis dataKey="day" stroke="#94A3B8" fontSize={11} tickLine={false} />
                 <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} unit="%" domain={[70, 100]} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0F172A',
+                    backgroundColor: '#160C0F',
                     borderRadius: '12px',
                     color: '#fff',
-                    border: 'none',
+                    border: '1px solid rgba(200,75,92,0.35)',
                     fontSize: '12px',
                   }}
                 />
-                <Area type="monotone" dataKey="presentRate" stroke="#10B981" strokeWidth={2.5} fillOpacity={1} fill="url(#presentGrad)" />
+                <Area type="monotone" dataKey="presentRate" stroke="#E06D7E" strokeWidth={2.5} fillOpacity={1} fill="url(#presentGrad)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Category Distribution Donut Chart */}
-        <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm space-y-4">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Dance Category Distribution</h3>
             <p className="text-xs text-slate-400">Course curriculum portfolio by style</p>

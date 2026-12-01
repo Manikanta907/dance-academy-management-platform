@@ -36,7 +36,7 @@ export function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = '
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className={`relative w-full ${maxWidth} max-h-[88vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 p-6 sm:p-8 z-10 my-auto`}
+            className={`relative w-full ${maxWidth} max-h-[88vh] overflow-y-auto bg-white dark:bg-[#160C0F]/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-rose-200/60 dark:border-[#C84B5C]/25 p-6 sm:p-8 z-10 my-auto`}
           >
             {/* Header */}
             <div className="flex items-start justify-between pb-5 border-b border-slate-100 dark:border-slate-800">

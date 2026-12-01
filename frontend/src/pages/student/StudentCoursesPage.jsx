@@ -139,7 +139,7 @@ export function StudentCoursesPage() {
             onClick={() => setActiveTab('enrolled')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
               activeTab === 'enrolled'
-                ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                ? 'bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl text-brand-600 dark:text-brand-300 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
@@ -149,7 +149,7 @@ export function StudentCoursesPage() {
             onClick={() => setActiveTab('explore')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
               activeTab === 'explore'
-                ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                ? 'bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl text-brand-600 dark:text-brand-300 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
@@ -168,7 +168,7 @@ export function StudentCoursesPage() {
               ))}
             </div>
           ) : enrollments.length === 0 ? (
-            <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 space-y-3">
+            <div className="text-center py-16 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 space-y-3">
               <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
               <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">No active course enrollments yet</h3>
               <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -176,7 +176,7 @@ export function StudentCoursesPage() {
               </p>
               <button
                 onClick={() => setActiveTab('explore')}
-                className="inline-block mt-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow-sm"
+                className="inline-block mt-2 px-5 py-2 rounded-xl bg-[#6E1828] hover:bg-[#8B1E32] text-white text-xs font-bold transition shadow-sm"
               >
                 Explore Dance Catalog
               </button>
@@ -186,7 +186,7 @@ export function StudentCoursesPage() {
               {enrollments.map((enr) => (
                 <div
                   key={enr.id}
-                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-5"
+                  className="rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 p-6 shadow-sm flex flex-col justify-between space-y-5"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
@@ -198,7 +198,7 @@ export function StudentCoursesPage() {
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                         {enr.course?.title || enr.course?.name}
                       </h3>
-                      <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-0.5">
+                      <p className="text-xs text-brand-600 dark:text-brand-300 font-semibold mt-0.5">
                         Batch: {enr.batch?.name}
                       </p>
                     </div>
@@ -207,7 +207,7 @@ export function StudentCoursesPage() {
                       {enr.course?.description}
                     </p>
 
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
+                    <div className="pt-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20 grid grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-slate-400 block">Instructor</span>
                         <span className="font-semibold">{enr.batch?.instructor?.fullName || 'Assigned Instructor'}</span>
@@ -227,7 +227,7 @@ export function StudentCoursesPage() {
                     </div>
                   </div>
 
-                  <div className="pt-2 flex gap-3 border-t border-slate-100 dark:border-slate-800">
+                  <div className="pt-2 flex gap-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
                     <Link
                       to="/student/library"
                       className="flex-1 py-2 text-center rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
@@ -236,7 +236,7 @@ export function StudentCoursesPage() {
                     </Link>
                     <Link
                       to="/student/timetable"
-                      className="flex-1 py-2 text-center rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-sm transition"
+                      className="flex-1 py-2 text-center rounded-lg bg-[#6E1828] hover:bg-[#8B1E32] text-xs font-bold text-white shadow-sm transition"
                     >
                       Class Schedule
                     </Link>
@@ -252,7 +252,7 @@ export function StudentCoursesPage() {
       {activeTab === 'explore' && (
         <div className="space-y-6">
           {/* Filter Toolbar */}
-          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center gap-4">
+          <div className="p-4 rounded-xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm flex flex-col md:flex-row items-center gap-4">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
@@ -292,7 +292,7 @@ export function StudentCoursesPage() {
 
           {/* Catalog Grid */}
           {catalogCourses.length === 0 ? (
-            <div className="text-center py-16 text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div className="text-center py-16 text-slate-400 bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl rounded-2xl border border-rose-200/60 dark:border-[#C84B5C]/20">
               <BookOpen className="w-10 h-10 mx-auto mb-2 opacity-50" />
               <p className="text-sm font-semibold">No courses matched your search criteria.</p>
             </div>
@@ -304,7 +304,7 @@ export function StudentCoursesPage() {
                 return (
                   <div
                     key={course.id}
-                    className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between group hover:shadow-md transition"
+                    className="rounded-2xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/60 dark:border-[#C84B5C]/20 shadow-sm overflow-hidden flex flex-col justify-between group hover:shadow-md transition"
                   >
                     <div>
                       <div className="relative h-48 overflow-hidden bg-slate-900">
@@ -316,13 +316,13 @@ export function StudentCoursesPage() {
                         <span className="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-md bg-slate-950/80 text-white backdrop-blur-sm uppercase">
                           {course.difficultyLevel}
                         </span>
-                        <span className="absolute bottom-3 right-3 text-xs font-extrabold px-3 py-1 rounded-md bg-blue-600 text-white shadow-sm">
+                        <span className="absolute bottom-3 right-3 text-xs font-extrabold px-3 py-1 rounded-md bg-[#6E1828] text-white shadow-sm">
                           ${Number(course.fee).toFixed(0)}
                         </span>
                       </div>
 
                       <div className="p-5 space-y-2.5">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase">
+                        <div className="flex items-center justify-between text-[11px] font-bold text-brand-600 dark:text-brand-300 uppercase">
                           <span>{course.category?.name}</span>
                           <span className="text-slate-400 font-mono">{course.courseCode}</span>
                         </div>
@@ -335,7 +335,7 @@ export function StudentCoursesPage() {
                           {course.description}
                         </p>
 
-                        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                        <div className="pt-2 border-t border-rose-200/50 dark:border-[#C84B5C]/20 flex items-center justify-between text-xs text-slate-500">
                           <span className="flex items-center gap-1">
                             <Clock className="w-3.5 h-3.5 text-slate-400" /> {course.durationWeeks} Weeks
                           </span>
@@ -354,7 +354,7 @@ export function StudentCoursesPage() {
                       ) : (
                         <button
                           onClick={() => handleOpenEnrollModal(course)}
-                          className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition"
+                          className="w-full py-2.5 rounded-lg bg-[#6E1828] hover:bg-[#8B1E32] text-white font-bold text-xs shadow-sm transition"
                         >
                           Enroll in Masterclass
                         </button>
@@ -441,7 +441,7 @@ export function StudentCoursesPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20">
               <button
                 type="button"
                 onClick={() => setSelectedCourseForEnroll(null)}
@@ -452,7 +452,7 @@ export function StudentCoursesPage() {
               <button
                 type="submit"
                 disabled={enrolling || selectedCourseForEnroll.batches?.length === 0}
-                className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition disabled:opacity-50"
+                className="px-5 py-2 rounded-lg bg-[#6E1828] hover:bg-[#8B1E32] text-white font-bold text-xs shadow-sm transition disabled:opacity-50"
               >
                 {enrolling ? 'Enrolling...' : 'Confirm Enrollment'}
               </button>

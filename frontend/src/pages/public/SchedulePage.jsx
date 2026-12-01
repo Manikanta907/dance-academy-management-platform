@@ -50,7 +50,7 @@ export function SchedulePage() {
           {sessions.map((session) => (
             <div
               key={session.id}
-              className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 shadow-sm hover:shadow-float transition space-y-4"
+              className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 p-6 shadow-sm hover:shadow-float transition space-y-4"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 uppercase">
@@ -70,7 +70,7 @@ export function SchedulePage() {
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <div className="pt-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20 space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-brand-500" />
                   <span>

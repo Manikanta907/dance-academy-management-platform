@@ -51,6 +51,10 @@ export const attendanceService = {
     const res = await api.get(`/attendance/session/${sessionId}`);
     return res.data;
   },
+  startRollCall: async (batchId, title) => {
+    const res = await api.post('/attendance/roll-call/start', { batchId, title });
+    return res.data;
+  },
   markBatch: async (classSessionId, records) => {
     const res = await api.post('/attendance/mark', { classSessionId, records });
     return res.data;

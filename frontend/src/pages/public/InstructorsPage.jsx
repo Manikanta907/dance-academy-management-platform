@@ -38,7 +38,7 @@ export function InstructorsPage() {
         {instructors.map((ins) => (
           <div
             key={ins.id}
-            className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-8 shadow-sm hover:shadow-float text-center space-y-4"
+            className="rounded-3xl bg-white/90 dark:bg-[#160C0F]/85 backdrop-blur-xl border border-rose-200/50 dark:border-[#C84B5C]/20 p-8 shadow-sm hover:shadow-float text-center space-y-4"
           >
             <img
               src={ins.profileImage || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80'}
@@ -52,7 +52,7 @@ export function InstructorsPage() {
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               {ins.bio}
             </p>
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-center gap-6 text-xs text-slate-400 font-semibold">
+            <div className="pt-3 border-t border-rose-200/50 dark:border-[#C84B5C]/20 flex justify-center gap-6 text-xs text-slate-400 font-semibold">
               <span>{ins.experienceYears} Years Exp</span>
               <span>{ins._count?.courses || 0} Courses</span>
             </div>
