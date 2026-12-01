@@ -11,10 +11,10 @@ export function DashboardLayout() {
       {/* Global Cadence Stage Backdrop Image + Atmospheric Crimson Ribbon Glow */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15 dark:opacity-50 transition-opacity duration-500"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 dark:opacity-55 transition-opacity duration-500"
           style={{ backgroundImage: "url('/images/cadence-stage-backdrop.jpg')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#FBF6F7]/90 via-[#FBF6F7]/85 to-[#F8E8EC]/90 dark:from-[#0B0607]/82 dark:via-[#12080B]/78 dark:to-[#090506]/92" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#FBF6F7]/85 via-[#FBF6F7]/80 to-[#F8E8EC]/88 dark:from-[#0B0607]/72 dark:via-[#12080B]/68 dark:to-[#090506]/82" />
       </div>
 
       {/* Role-Specific Navigation Sidebar */}

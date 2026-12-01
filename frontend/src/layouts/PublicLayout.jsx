@@ -33,10 +33,10 @@ export function PublicLayout() {
       {/* Persistent Global Cadence Stage Backdrop */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 dark:opacity-55 transition-opacity duration-500"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 dark:opacity-60 transition-opacity duration-500"
           style={{ backgroundImage: "url('/images/cadence-stage-backdrop.jpg')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FBF6F7]/85 via-[#FBF6F7]/80 to-[#FBF6F7]/95 dark:from-[#0B0607]/75 dark:via-[#11080A]/75 dark:to-[#090506]/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FBF6F7]/82 via-[#FBF6F7]/78 to-[#FBF6F7]/92 dark:from-[#0B0607]/68 dark:via-[#11080A]/65 dark:to-[#090506]/88" />
       </div>
 
       {/* Public Top Navbar matching Cadence Design */}
