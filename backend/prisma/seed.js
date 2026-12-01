@@ -4,6 +4,14 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
+  const forceReset = process.argv.includes('--force') || process.env.SEED_FORCE === 'true';
+  const existingUsers = await prisma.user.count();
+
+  if (existingUsers > 0 && !forceReset) {
+    console.log(`ℹ️ Database already has ${existingUsers} users. Skipping destructive seed to preserve existing students & live records.`);
+    return;
+  }
+
   console.log('🌱 Starting comprehensive database seeding (JavaScript)...');
 
   // Clean existing data in reverse order of foreign keys
